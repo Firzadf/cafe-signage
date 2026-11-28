@@ -35,7 +35,17 @@ header.top{position:sticky;top:0;z-index:20;background:var(--ground);border-bott
 .count-badge{background:var(--ink);color:#fff;font-family:var(--font-display);font-weight:800;padding:8px 12px;border-radius:999px;font-size:14px;white-space:nowrap}
 @media(max-width:640px){.top nav{display:none}}
 .hero{padding:72px 0 44px}
-.hero h1{font-size:clamp(58px,10vw,132px);font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(48px,10vw,132px);font-weight:700;text-transform:uppercase}
+.hero h1 em{text-shadow:3px 3px 0 rgba(28,26,23,.12)}
+.brush{position:relative;white-space:nowrap}
+.brush::after{content:"";position:absolute;left:-3%;bottom:.02em;width:106%;height:.32em;background:var(--yellow);z-index:-1;border-radius:3px;transform:scaleX(0);transform-origin:left;animation:brushDraw 1s cubic-bezier(.22,1,.36,1) .6s forwards}
+@keyframes brushDraw{to{transform:scaleX(1)}}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:50}
+.marquee{overflow:hidden;background:var(--accent);color:#fff;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 0;transform:rotate(-1deg) scale(1.02);margin:8px 0}
+.marquee.dark{background:var(--ink);color:var(--yellow)}
+.marquee-inner{display:flex;width:max-content;white-space:nowrap;animation:marquee 24s linear infinite}
+.marquee-inner span{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,3vw,32px);text-transform:uppercase;letter-spacing:-.02em;padding:0 18px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p.lead{font-size:clamp(19px,2.4vw,26px);line-height:1.5;max-width:680px;margin:24px 0 0}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
@@ -100,16 +110,16 @@ section .intro{max-width:720px;margin:0 0 30px;color:var(--muted);font-size:18px
 .materials .lbl{font-weight:600;font-size:14px;margin-right:2px}
 .mbtn{border:2px solid var(--ink);background:#fff;padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px}
 .mbtn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px;align-items:stretch}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:2px solid var(--ink);text-align:left;padding:0;display:flex;flex-direction:column}
 .card:hover{box-shadow:6px 6px 0 var(--ink)}
-.card .stage{padding:30px 20px;background:#171716;display:flex;align-items:center;justify-content:center;min-height:230px}
-.card img.mockup-photo{display:none;width:100%;height:250px;object-fit:contain;background:#171716;border-radius:10px;border:1px solid rgba(255,255,255,.45)}
+.card .stage{padding:24px 20px;background:#171716;display:flex;align-items:center;justify-content:center}
+.card img.mockup-photo{display:none;width:100%;height:auto;max-height:260px;object-fit:contain;background:#171716;border-radius:10px;border:1px solid rgba(255,255,255,.45)}
 body[data-material="akrilik"] .card img.mockup-photo{display:block}
 body[data-material="akrilik"] .card .frame{display:none!important}
-.card .stage.wide{min-height:150px;padding:22px 20px}
+.card .stage.wide{padding:20px}
 .card .stage .frame{position:relative;background:#fff;width:100%}
 .card img.poster{width:100%;height:100%;object-fit:cover;display:block}
 /* Mockup akrilik: panel mengkilap di atas latar gelap, seperti referensi */
@@ -122,13 +132,13 @@ body[data-material="kayu"] .card .stage{background:#f3efe6}
 body[data-material="kayu"] .frame{border:12px solid #7a4a21;outline:2px solid var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.18);border-radius:2px}
 body[data-material="kanvas"] .card .stage{background:#f3efe6}
 body[data-material="kanvas"] .frame{border:14px solid #f6f1e3;outline:2px solid var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.14);border-radius:2px}
-.card .body{padding:18px 18px 20px;border-top:2px solid var(--ink);flex:1}
+.card .body{padding:18px 18px 20px;border-top:2px solid var(--ink);flex:1;display:flex;flex-direction:column}
 .card h3{font-size:26px;letter-spacing:-.02em;text-transform:uppercase}
 .rec{color:#b3400a;font-weight:600;font-size:14px;margin-top:8px}
 .card .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px}
 .tag{border:1.5px solid var(--ink);border-radius:999px;padding:5px 11px;font-family:var(--font-mono);font-weight:600;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;background:#fff}
 .dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);display:inline-block;vertical-align:-3px;margin-right:6px}
-.card .note{margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.65}
+.card .note{margin:auto 0 0;padding-top:12px;color:var(--muted);font-size:16px;line-height:1.65}
 .card[hidden]{display:none}
 .material-note{margin-top:16px;font-size:15px;color:var(--muted);max-width:720px}
 .material-note b{color:var(--ink)}
@@ -162,10 +172,11 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .btn{display:inline-block;border:2px solid var(--ink);background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px}
 .btn.ghost{background:#fff;color:var(--ink)}
 .close-x{border:2px solid var(--ink);background:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;font-weight:800;line-height:1}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.card{transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.card{transform:none}.brush::after{transform:scaleX(1)}}
 </style>
 </head>
 <body data-material="akrilik">
+<div id="progress" aria-hidden="true"></div>
 <header class="top"><div class="wrap top-in">
 <a class="wordmark" href="#">Signage<span>Akrilik</span></a>
 <nav><a href="#mockup">Mockup</a><a href="#lukisan">Lukisan</a><a href="#koleksi">Koleksi</a><a href="#bahan">Bahan</a><a href="#vendor">Vendor</a><a href="#rab">RAB</a><a href="#cara-baca">Cara baca</a></nav>
@@ -174,7 +185,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 
 <main>
 <section class="hero wrap">
-<h1>Penanda akrilik<br>untuk <em>Rumah Baru.</em></h1>
+<h1>Penanda akrilik<br>untuk <em class="brush">Rumah Baru.</em></h1>
 <p class="lead">14 desain poster dan penanda akrilik untuk Rumah Baru, disiapkan oleh kami sebagai vendor untuk Rumah Baru sebagai client. Di bawah ini desain dari Drive sudah dipasang ke mockup akrilik, dengan ukuran panel yang mengikuti ukuran aslinya.</p>
 <div class="hero-meta">
 <span class="chip"><b>14</b> desain masuk</span>
@@ -190,7 +201,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <figure><img src="img/mockup-toilet.jpg" alt="Mockup akrilik Toilet di dinding cafe"></figure>
 </div>
 </section>
-
+<div class="marquee" aria-hidden="true"><div class="marquee-inner"><span>Signage Akrilik</span><span>✦</span><span>Rumah Baru</span><span>✦</span><span>14 Desain</span><span>✦</span><span>Mockup 3D</span><span>✦</span><span>RAB Transparan</span><span>✦</span><span>Lukisan Kayu dan Kanvas</span><span>✦</span><span>Signage Akrilik</span><span>✦</span><span>Rumah Baru</span><span>✦</span><span>14 Desain</span><span>✦</span><span>Mockup 3D</span><span>✦</span><span>RAB Transparan</span><span>✦</span><span>Lukisan Kayu dan Kanvas</span><span>✦</span></div></div>
 <section id="mockup" class="wrap reveal">
 <h2>Mockup akrilik</h2>
 <p class="intro">Dua belas mockup di bawah ini digenerate dari desain aslinya, supaya Rumah Baru bisa membayangkan panelnya terpasang di dinding cafenya. Desain dan teksnya tetap sama seperti file di Drive.</p>
@@ -309,6 +320,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 </section>
 </main>
 
+<div class="marquee dark" aria-hidden="true"><div class="marquee-inner"><span>Mockup Akrilik</span><span>✦</span><span>Lukisan Lad n Lass</span><span>✦</span><span>Kayu dan Kanvas</span><span>✦</span><span>Ukuran Rekomendasi Vendor</span><span>✦</span><span>Harga Estimasi Pasar</span><span>✦</span><span>Mockup Akrilik</span><span>✦</span><span>Lukisan Lad n Lass</span><span>✦</span><span>Kayu dan Kanvas</span><span>✦</span><span>Ukuran Rekomendasi Vendor</span><span>✦</span><span>Harga Estimasi Pasar</span><span>✦</span></div></div>
 <footer><div class="wrap">
 <div class="big">Signage<br>Akrilik</div>
 <p>Presentasi ini disiapkan oleh vendor untuk Rumah Baru sebagai client, dari file di <a href="https://drive.google.com/drive/folders/12iBwjGcUZuewMdp6wfKYFd-WfJ3KpI9x" target="_blank" rel="noopener">folder Drive yang dibagikan</a>. Desain dan gambar adalah milik pembuatnya. Harga per panel ada di bagian RAB, dan baru terisi setelah vendor memasukkan harga satuannya. Tidak ada klaim lain yang ditambahkan di halaman ini.</p>
@@ -433,6 +445,7 @@ if(!reduceMotion){
     });
   });
 }
+window.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);document.getElementById("progress").style.width=(p*100)+"%";},{passive:true});
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.12});
 document.querySelectorAll(".reveal, section h2, section .intro, .bahan article, .excluded, .card").forEach((el,i)=>{el.classList.add("reveal");el.style.transitionDelay=(i%3*70)+"ms";io.observe(el);});
 document.querySelectorAll(".mbtn").forEach(btn=>{
