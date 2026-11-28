@@ -44,13 +44,12 @@ header.top{position:sticky;top:0;z-index:20;background:var(--ground);border-bott
 .hero-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;background:#171716;padding:28px 20px;align-items:center}
 .hero-strip figure{margin:0;display:flex;justify-content:center;position:relative}
 .hero-strip figure::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.30) 44%,rgba(255,255,255,.07) 52%,transparent 64%);pointer-events:none}
-.hero-strip img{width:100%;height:220px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.45);box-shadow:0 20px 36px rgba(0,0,0,.55);transform:perspective(900px) rotateX(3deg) rotateY(-5deg)}
-.showcase{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:stretch}
+.hero-strip img{width:100%;height:280px;object-fit:contain;background:#000;border-radius:10px;border:1px solid rgba(255,255,255,.45);box-shadow:0 20px 36px rgba(0,0,0,.55);transform:perspective(900px) rotateX(3deg) rotateY(-5deg)}
+.showcase{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start}
 @media(max-width:760px){.showcase{grid-template-columns:1fr}}
 .showcase figure{margin:0}
-.showcase img{width:100%;height:100%;object-fit:cover;border-radius:12px;border:2px solid var(--ink)}
-.showcase .thumbs{display:grid;grid-template-rows:repeat(3,1fr);gap:20px}
-.showcase .thumbs img{height:100%}
+.showcase img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#171716;border-radius:12px;border:2px solid var(--ink)}
+.showcase .thumbs{display:contents}
 
 .rab{overflow-x:auto}
 .rab table{width:100%;border-collapse:collapse;min-width:640px}
@@ -154,7 +153,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <body data-material="akrilik">
 <header class="top"><div class="wrap top-in">
 <a class="wordmark" href="#">Signage<span>Akrilik</span></a>
-<nav><a href="#mockup">Mockup</a><a href="#koleksi">Koleksi</a><a href="#bahan">Bahan</a><a href="#vendor">Vendor</a><a href="#rab">RAB</a><a href="#cara-baca">Cara baca</a></nav>
+<nav><a href="#mockup">Mockup</a><a href="#lukisan">Lukisan</a><a href="#koleksi">Koleksi</a><a href="#bahan">Bahan</a><a href="#vendor">Vendor</a><a href="#rab">RAB</a><a href="#cara-baca">Cara baca</a></nav>
 <span class="count-badge">14 desain</span>
 </div></header>
 
@@ -189,6 +188,17 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 </div>
 </div>
 <p class="material-note">Catatan: gambar mockup di atas adalah ilustrasi hasil generate dari desain asli. Ukuran dan warna panel tetap mengikuti file desainnya.</p>
+</section>
+
+<section id="lukisan" class="wrap reveal">
+<h2>Lukisan kayu dan kanvas</h2>
+<p class="intro">Tiga lukisan seri Lad n Lass untuk Rumah Baru, dikerjakan teman duta di atas kayu dan kanvas. Lukisannya sudah dipasang ke mockup bingkai di ruangan, supaya Rumah Baru bisa membayangkan hasilnya terpasang di dinding.</p>
+<div class="showcase">
+<figure><img src="img/mockup-lukisan-1.jpg" alt="Mockup lukisan Lad n Lass 1 dalam bingkai hitam di ruang baca"></figure>
+<figure><img src="img/mockup-lukisan-2.jpg" alt="Mockup lukisan Lad n Lass 2 dalam bingkai kayu di ruang duduk"></figure>
+<figure><img src="img/mockup-lukisan-3.jpg" alt="Mockup lukisan Lad n Lass 3 dalam bingkai kayu di dinding ruang terang"></figure>
+</div>
+<p class="material-note">File asli lukisannya ada di <a href="https://drive.google.com/drive/folders/1j4ouph93VVseVintyU9_q770q39aasWZ" target="_blank" rel="noopener">folder Drive Lad n Lass</a> (3 file, format TIFF). Ukuran fisik lukisan belum ditulis di Drive, jadi belum ada harga dan RAB untuk lukisan ini. Bingkai di mockup hanya ilustrasi penempatan, bukan bagian dari produk.</p>
 </section>
 
 <section id="koleksi" class="wrap">
@@ -230,14 +240,14 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <p class="intro">Website ini adalah presentasi penawaran dari vendor ke client. Rumah Baru adalah clientnya, dan kami yang mengerjakan signage ini.</p>
 <div class="bahan">
 <article><h3>Akrilik</h3><p><b>Dikerjakan duta.</b> Semua 14 desain di halaman ini, dari Pick Up Here sampai Toilet, dibuat dari akrilik.</p></article>
-<article><h3>Kayu dan Kanvas</h3><p><b>Dikerjakan teman duta.</b> Poster kayu dan kanvas diurus teman, dan nanti dimasukkan ke website ini juga sebagai pilihan bahan.</p></article>
+<article><h3>Kayu dan Kanvas</h3><p><b>Dikerjakan teman duta.</b> Sudah masuk: 3 lukisan seri Lad n Lass di bagian Lukisan, dipajang dalam mockup bingkai kayu.</p></article>
 <article><h3>Untuk client</h3><p><b>Rumah Baru.</b> Client tinggal melihat mockupnya, memeriksa ukuran dan desainnya, lalu memberi catatan kalau ada yang mau diubah.</p></article>
 </div>
 </section>
 
 <section id="rab" class="wrap reveal">
 <h2>RAB (Rencana Anggaran Biaya)</h2>
-<p class="intro">Rincian biaya 14 panel akrilik di atas, supaya Rumah Baru langsung tahu harga per panelnya. Harga satuan masih kosong, vendor yang mengisi. Jumlah dan harga bisa diubah langsung di tabel, subtotal dan totalnya dihitung otomatis dan tersimpan di browser ini. Delapan panel yang ukurannya terlalu kecil sudah diberi rekomendasi ukuran yang lebih besar, ditandai di kartu, di dialog, dan di tabel ini.</p>
+<p class="intro">Rincian biaya 14 panel akrilik di atas, supaya Rumah Baru langsung tahu harga per panelnya. Harga di bawah adalah estimasi pasar Indonesia dari riset November 2026: akrilik 3 mm + print UV Rp150 per cm persegi, minimum Rp50.000 per panel, belum termasuk baut spacer dan pemasangan. Vendor bisa mengubah angka mana pun langsung di tabel, subtotal dan total dihitung otomatis dan tersimpan di browser ini. Delapan panel yang ukurannya terlalu kecil sudah diberi rekomendasi ukuran yang lebih besar, ditandai di kartu, di dialog, dan di tabel ini.</p>
 <div class="rab">
 <table>
 <thead><tr><th>Item</th><th>Ukuran</th><th>Bahan</th><th>Qty</th><th>Harga satuan (Rp)</th><th>Subtotal (Rp)</th></tr></thead>
@@ -246,7 +256,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <tfoot><tr><td colspan="5">Total</td><td class="num total" id="rab-total">Rp 0</td></tr></tfoot>
 </table>
 </div>
-<p class="material-note">Biaya pemasangan dan ongkir belum termasuk, kecuali vendor mengisinya di baris biaya lain di bawah tabel. Satuan ukuran mengikuti angka di file desain, konfirmasi unit dan skala cetak sebelum produksi.</p>
+<p class="material-note">Biaya pemasangan dan ongkir belum termasuk, kecuali vendor mengisinya di baris biaya lain di bawah tabel. Kalau Rumah Baru menyetujui ukuran rekomendasi (diperbesar 2 kali lipat), totalnya menjadi Rp712.000 dengan hitungan yang sama. Satuan ukuran mengikuti angka di file desain, konfirmasi unit dan skala cetak sebelum produksi. Dasar harga: <a href="https://www.tokopedia.com/enzoa-1/custom-signage-akrilik-acrylic-kustom-papan-sign-logo-akrilik-tanpa-lubang-bening-2mm-4a0a6" target="_blank" rel="noopener">custom signage akrilik per cm persegi di Tokopedia</a> dan <a href="https://www.artha-konstruksi.com/jasa-pembuatan-papan-nama-perusahaan-neon-box/" target="_blank" rel="noopener">harga papan nama akrilik per m persegi</a>.</p>
 <button class="mbtn" id="rab-add" type="button">+ Tambah biaya lain</button>
 <button class="mbtn" id="rab-reset" type="button">Reset RAB</button>
 </section>
@@ -280,7 +290,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <footer><div class="wrap">
 <div class="big">Signage<br>Akrilik</div>
 <p>Presentasi ini disiapkan oleh vendor untuk Rumah Baru sebagai client, dari file di <a href="https://drive.google.com/drive/folders/12iBwjGcUZuewMdp6wfKYFd-WfJ3KpI9x" target="_blank" rel="noopener">folder Drive yang dibagikan</a>. Desain dan gambar adalah milik pembuatnya. Harga per panel ada di bagian RAB, dan baru terisi setelah vendor memasukkan harga satuannya. Tidak ada klaim lain yang ditambahkan di halaman ini.</p>
-<p>14 desain: Cashier, Pick Up Here, Free Wifi, Photobooth, Merchandise Corner, Toilet, Prayer Room, Shower Room, Locker Area, Smoking Area, Indoor Smoking Area, Reserved, Staff Only, No Outside Food and Beverage Allowed.</p>
+<p>14 desain: Cashier, Pick Up Here, Free Wifi, Photobooth, Merchandise Corner, Toilet, Prayer Room, Shower Room, Locker Area, Smoking Area, Indoor Smoking Area, Reserved, Staff Only, No Outside Food and Beverage Allowed. Ditambah 3 lukisan Lad n Lass di atas kayu dan kanvas, dikerjakan teman duta.</p>
 </div></footer>
 
 <dialog id="dlg">
@@ -299,20 +309,20 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 
 <script>
 const ITEMS=[
-{id:"cashier",rec:"30 × 10",name:"Cashier",mockup:"img/mockup-cashier.jpg",size:"15 × 5",format:"Lebar",cat:"layanan",color:"#ff6a29",note:"Ikon gelas dengan tulisan Ladi Lass di desain aslinya.",drive:"https://drive.google.com/drive/folders/1NB39zilNHwAGlRLtKsrzN4G2VpEaN_7q"},
-{id:"pick-up-here",rec:"16 × 18",name:"Pick Up Here",mockup:"img/mockup-pick-up-here.jpg",size:"8 × 9",format:"Potret",cat:"layanan",color:"#231f20",note:"Hitam polos dengan panah bawah. Paling kontras dari semua desain.",drive:"https://drive.google.com/drive/folders/1XI3K6arw2AVD7miObyCtG5Wp-Sc-pKe9"},
-{id:"free-wifi",name:"Free Wifi",mockup:"img/mockup-free-wifi.jpg",size:"10 × 12",format:"Potret",cat:"layanan",color:"#ffd200",note:"Kuning terang dengan ikon laptop dan sinyal wifi.",drive:"https://drive.google.com/drive/folders/1DOFhSBivMgLPkZuz3axljPxAlctCpkc3"},
-{id:"photobooth",rec:"36 × 10",name:"Photobooth",size:"18 × 5",format:"Lebar",cat:"layanan",color:"#dff1dc",note:"Hijau pucat, format paling lebar bersama Merchandise Corner dan Reserved.",drive:"https://drive.google.com/drive/folders/1zW5qwreaGb-VYQ0qvkR28t-t8QK_smU6"},
-{id:"merch-corner",rec:"36 × 10",name:"Merchandise Corner",size:"18 × 5",format:"Lebar",cat:"layanan",color:"#dff1dc",note:"Hijau pucat dengan ilustrasi mobil merchandise.",drive:"https://drive.google.com/drive/folders/1D-OsMGcKOyn5flScDGMIWExk-xI2Jtbe"},
-{id:"toilet",name:"Toilet",mockup:"img/mockup-toilet.jpg",size:"10 × 12",format:"Potret",cat:"area",color:"#ff6a29",note:"Oranye dengan ikon sendok dan garpu di desain aslinya.",drive:"https://drive.google.com/drive/folders/1MD5cxYAcDAdii7VTwdcHMTFEx-Ei49IY"},
-{id:"prayer-room",name:"Prayer Room",size:"10 × 12",format:"Potret",cat:"area",color:"#9dd697",note:"Hijau muda dengan ikon masjid.",drive:"https://drive.google.com/drive/folders/1bwuVolzfQkSTtELmmVEG9d3TN8cTFLG9"},
-{id:"shower-room",rec:"30 × 10",name:"Shower Room",size:"15 × 5",format:"Lebar",cat:"area",color:"#ffd200",note:"Kuning dengan ilustrasi karakter mandi.",drive:"https://drive.google.com/drive/folders/10McZekT4ZFV_yEnhHF0ApPkefpExSchg"},
-{id:"locker-area",rec:"30 × 10",name:"Locker Area",size:"15 × 5",format:"Lebar",cat:"area",color:"#93b2d6",note:"Biru muda dengan ilustrasi loker.",drive:"https://drive.google.com/drive/folders/1IrVJIHqpgU1Cq6WFO9B-M-rpcleqePRL"},
-{id:"smoking-area",name:"Smoking Area",size:"10 × 12",format:"Potret",cat:"area",color:"#9dd697",note:"Hijau muda dengan karakter merokok.",drive:"https://drive.google.com/drive/folders/1-0n1akZijzySRiiqVEleFQkVfSW_A0fc"},
-{id:"smoking-indoor",name:"Indoor Smoking Area",size:"10 × 12",format:"Potret",cat:"area",color:"#ff6a29",note:"Oranye. Subteks di desain aslinya: Vape and Iqos Only.",drive:"https://drive.google.com/drive/folders/14iSVBuA4Ot9Ybk-vNvHD4x-pyCAd3dkg"},
-{id:"reserved",rec:"36 × 10",name:"Reserved",size:"18 × 5",format:"Lebar",cat:"aturan",color:"#93b2d6",note:"Biru muda dengan ikon kartu meja tersenyum.",drive:"https://drive.google.com/drive/folders/1FEqx3ZxP9PKEFx5XZ5H4aEfjZ4ApGUvl"},
-{id:"staff-only",rec:"30 × 10",name:"Staff Only",size:"15 × 5",format:"Lebar",cat:"aturan",color:"#ff6a29",note:"Oranye dengan ilustrasi staf.",drive:"https://drive.google.com/drive/folders/1gXiQC6UlPJpn6OnjMJA3FGpW7r3AQMRK"},
-{id:"no-outside-food",name:"No Outside Food & Beverage Allowed",size:"20 × 13",format:"Lanskap",cat:"aturan",color:"#93b2d6",note:"Ukuran terbesar di koleksi ini. Biru muda dengan ikon makanan dan minuman dicoret.",drive:"https://drive.google.com/drive/folders/1mNeTyNnEChg-D4IknKNLucrEZbhwObkX"}
+{id:"cashier",est:50000,rec:"30 × 10",name:"Cashier",mockup:"img/mockup-cashier.jpg",size:"15 × 5",format:"Lebar",cat:"layanan",color:"#ff6a29",note:"Ikon gelas dengan tulisan Ladi Lass di desain aslinya.",drive:"https://drive.google.com/drive/folders/1NB39zilNHwAGlRLtKsrzN4G2VpEaN_7q"},
+{id:"pick-up-here",est:50000,rec:"16 × 18",name:"Pick Up Here",mockup:"img/mockup-pick-up-here.jpg",size:"8 × 9",format:"Potret",cat:"layanan",color:"#231f20",note:"Hitam polos dengan panah bawah. Paling kontras dari semua desain.",drive:"https://drive.google.com/drive/folders/1XI3K6arw2AVD7miObyCtG5Wp-Sc-pKe9"},
+{id:"free-wifi",est:50000,name:"Free Wifi",mockup:"img/mockup-free-wifi.jpg",size:"10 × 12",format:"Potret",cat:"layanan",color:"#ffd200",note:"Kuning terang dengan ikon laptop dan sinyal wifi.",drive:"https://drive.google.com/drive/folders/1DOFhSBivMgLPkZuz3axljPxAlctCpkc3"},
+{id:"photobooth",est:50000,rec:"36 × 10",name:"Photobooth",size:"18 × 5",format:"Lebar",cat:"layanan",color:"#dff1dc",note:"Hijau pucat, format paling lebar bersama Merchandise Corner dan Reserved.",drive:"https://drive.google.com/drive/folders/1zW5qwreaGb-VYQ0qvkR28t-t8QK_smU6"},
+{id:"merch-corner",est:50000,rec:"36 × 10",name:"Merchandise Corner",size:"18 × 5",format:"Lebar",cat:"layanan",color:"#dff1dc",note:"Hijau pucat dengan ilustrasi mobil merchandise.",drive:"https://drive.google.com/drive/folders/1D-OsMGcKOyn5flScDGMIWExk-xI2Jtbe"},
+{id:"toilet",est:50000,name:"Toilet",mockup:"img/mockup-toilet.jpg",size:"10 × 12",format:"Potret",cat:"area",color:"#ff6a29",note:"Oranye dengan ikon sendok dan garpu di desain aslinya.",drive:"https://drive.google.com/drive/folders/1MD5cxYAcDAdii7VTwdcHMTFEx-Ei49IY"},
+{id:"prayer-room",est:50000,name:"Prayer Room",size:"10 × 12",format:"Potret",cat:"area",color:"#9dd697",note:"Hijau muda dengan ikon masjid.",drive:"https://drive.google.com/drive/folders/1bwuVolzfQkSTtELmmVEG9d3TN8cTFLG9"},
+{id:"shower-room",est:50000,rec:"30 × 10",name:"Shower Room",size:"15 × 5",format:"Lebar",cat:"area",color:"#ffd200",note:"Kuning dengan ilustrasi karakter mandi.",drive:"https://drive.google.com/drive/folders/10McZekT4ZFV_yEnhHF0ApPkefpExSchg"},
+{id:"locker-area",est:50000,rec:"30 × 10",name:"Locker Area",size:"15 × 5",format:"Lebar",cat:"area",color:"#93b2d6",note:"Biru muda dengan ilustrasi loker.",drive:"https://drive.google.com/drive/folders/1IrVJIHqpgU1Cq6WFO9B-M-rpcleqePRL"},
+{id:"smoking-area",est:50000,name:"Smoking Area",size:"10 × 12",format:"Potret",cat:"area",color:"#9dd697",note:"Hijau muda dengan karakter merokok.",drive:"https://drive.google.com/drive/folders/1-0n1akZijzySRiiqVEleFQkVfSW_A0fc"},
+{id:"smoking-indoor",est:50000,name:"Indoor Smoking Area",size:"10 × 12",format:"Potret",cat:"area",color:"#ff6a29",note:"Oranye. Subteks di desain aslinya: Vape and Iqos Only.",drive:"https://drive.google.com/drive/folders/14iSVBuA4Ot9Ybk-vNvHD4x-pyCAd3dkg"},
+{id:"reserved",est:50000,rec:"36 × 10",name:"Reserved",size:"18 × 5",format:"Lebar",cat:"aturan",color:"#93b2d6",note:"Biru muda dengan ikon kartu meja tersenyum.",drive:"https://drive.google.com/drive/folders/1FEqx3ZxP9PKEFx5XZ5H4aEfjZ4ApGUvl"},
+{id:"staff-only",est:50000,rec:"30 × 10",name:"Staff Only",size:"15 × 5",format:"Lebar",cat:"aturan",color:"#ff6a29",note:"Oranye dengan ilustrasi staf.",drive:"https://drive.google.com/drive/folders/1gXiQC6UlPJpn6OnjMJA3FGpW7r3AQMRK"},
+{id:"no-outside-food",est:50000,name:"No Outside Food & Beverage Allowed",size:"20 × 13",format:"Lanskap",cat:"aturan",color:"#93b2d6",note:"Ukuran terbesar di koleksi ini. Biru muda dengan ikon makanan dan minuman dicoret.",drive:"https://drive.google.com/drive/folders/1mNeTyNnEChg-D4IknKNLucrEZbhwObkX"}
 ];
 const catLabel={layanan:"Layanan",area:"Area",aturan:"Aturan"};
 const grid=document.getElementById("grid");
@@ -380,7 +390,7 @@ function rabRow(id,name,size,qty,price,editable,rec){
   return tr;
 }
 const rabBody=document.getElementById("rab-body");
-ITEMS.forEach(it=>{const sv=rabSaved[it.id]||{}; rabBody.appendChild(rabRow(it.id,it.name,it.size,sv.q||1,sv.p||"",false,it.rec));});
+ITEMS.forEach(it=>{const sv=rabSaved[it.id]||{}; rabBody.appendChild(rabRow(it.id,it.name,it.size,sv.q||1,sv.p||it.est||"",false,it.rec));});
 (rabSaved.extra||[]).forEach(ex=>{document.getElementById("rab-extra").appendChild(rabRow("x"+Math.random().toString(36).slice(2),ex.label||"Biaya lain","",ex.q||1,ex.p||"",true));});
 document.getElementById("rab-add").addEventListener("click",()=>{document.getElementById("rab-extra").appendChild(rabRow("x"+Math.random().toString(36).slice(2),"Biaya lain","",1,"",true));rabCalc();});
 document.getElementById("rab-reset").addEventListener("click",()=>{try{localStorage.removeItem("rab-cafe-signage")}catch(e){} location.reload();});
