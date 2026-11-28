@@ -42,7 +42,8 @@ header.top{position:sticky;top:0;z-index:20;background:var(--ground);border-bott
 .chip{border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;background:#fff}
 .chip b{font-family:var(--font-display)}
 .hero-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;background:#171716;padding:28px 20px;align-items:center}
-.hero-strip figure{margin:0;display:flex;justify-content:center}
+.hero-strip figure{margin:0;display:flex;justify-content:center;position:relative}
+.hero-strip figure::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.30) 44%,rgba(255,255,255,.07) 52%,transparent 64%);pointer-events:none}
 .hero-strip img{width:100%;height:auto;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.45);box-shadow:0 20px 36px rgba(0,0,0,.55);transform:perspective(900px) rotateX(3deg) rotateY(-5deg)}
 @media(max-width:760px){.hero-strip{grid-template-columns:repeat(2,1fr)}}
 section{padding:56px 0}
@@ -62,6 +63,7 @@ section .intro{max-width:680px;margin:0 0 28px;color:var(--muted)}
 .card{background:var(--card);border:2px solid var(--ink);text-align:left;padding:0;display:flex;flex-direction:column}
 .card:hover{box-shadow:6px 6px 0 var(--ink)}
 .card .stage{padding:30px 20px;background:#171716;display:flex;align-items:center;justify-content:center;min-height:230px}
+.card .stage.wide{min-height:150px;padding:22px 20px}
 .card .stage .frame{position:relative;background:#fff;width:100%}
 .card img.poster{width:100%;height:100%;object-fit:cover;display:block}
 /* Mockup akrilik: panel mengkilap di atas latar gelap, seperti referensi */
@@ -254,7 +256,7 @@ ITEMS.forEach(it=>{
   b.className="card"; b.dataset.cat=it.cat; b.type="button";
   const ratio=it.size.replace(" × "," / ");
   const portrait=it.format==="Potret";
-  b.innerHTML=`<span class="stage"><span class="frame" style="display:block;aspect-ratio:${ratio};${portrait?"max-width:270px;":""}"><img class="poster" src="img/${it.id}.jpg" alt="Poster ${it.name}"></span></span>
+  b.innerHTML=`<span class="stage${portrait?"":" wide"}"><span class="frame" style="display:block;aspect-ratio:${ratio};${portrait?"max-width:270px;":""}"><img class="poster" src="img/${it.id}.jpg" alt="Poster ${it.name}"></span></span>
   <span class="body"><h3>${it.name}</h3>
   <span class="meta"><span class="tag">Ukuran ${it.size}</span><span class="tag">${it.format}</span><span class="tag">${catLabel[it.cat]}</span><span class="tag"><span class="dot" style="background:${it.color}"></span>${it.color}</span></span>
   <p class="note">${it.note}</p></span>`;
