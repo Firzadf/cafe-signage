@@ -73,7 +73,7 @@
               "fill": "#faf8f2",
               "textGrowth": "fixed-width",
               "width": 640,
-              "content": "Penanda Akrilik untuk Cafe",
+              "content": "Penanda Akrilik untuk Rumah Baru",
               "fontFamily": "Inter",
               "fontSize": 56,
               "fontWeight": "800"
@@ -87,7 +87,7 @@
               "fill": "#e8e2d8",
               "textGrowth": "fixed-width",
               "width": 560,
-              "content": "14 desain poster dan penanda akrilik, disiapkan vendor untuk cafe sebagai client.",
+              "content": "14 desain poster dan penanda akrilik, disiapkan vendor untuk Rumah Baru sebagai client.",
               "fontFamily": "Inter",
               "fontSize": 20,
               "fontWeight": "normal"
@@ -260,7 +260,7 @@
           "fill": "#5b574f",
           "textGrowth": "fixed-width",
           "width": 900,
-          "content": "Vendor: duta (akrilik) dan teman (kayu dan kanvas). Client: cafe.",
+          "content": "Vendor: duta (akrilik) dan teman (kayu dan kanvas). Client: Rumah Baru.",
           "fontFamily": "Inter",
           "fontSize": 16,
           "fontWeight": "normal"
