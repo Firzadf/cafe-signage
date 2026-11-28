@@ -143,9 +143,10 @@ body[data-material="kanvas"] .card .frame{background:#f2ede3;padding:14px}
 .swatch.akrilik{background:linear-gradient(135deg,#dff1dc,#93b2d6)}
 .swatch.kayu{background:#b08968}
 .swatch.kanvas{background:#f2ede3}
-@media(min-width:900px){.bahan article:nth-child(2){transform:translateY(40px)}}
+@media(min-width:900px){#bahan .bahan article:nth-child(2){transform:translateY(40px)}}
 /* vendor: heading rata kanan */
 #vendor h2,#vendor .intro{text-align:right;margin-left:auto}
+#vendor{padding-bottom:96px}
 #vendor .bahan{margin-top:40px}
 /* RAB */
 #rab h2,#rab .intro{text-align:center;margin-left:auto;margin-right:auto}
@@ -394,28 +395,28 @@ dialog::backdrop{background:rgba(0,0,0,.5);overflow:hidden;overscroll-behavior:c
 <caption id="rab-kayu-caption">Wood &amp; canvas, per 1 pc</caption>
 <thead><tr><th>Product</th><th>Size</th><th>Components</th><th>Qty</th><th>Price per pc (Rp)</th><th>Subtotal (Rp)</th></tr></thead>
 <tbody id="rab-kayu-body">
-<tr data-kayu="0">
+<tr data-kayu="0" data-price="62000">
 <td>Poster Kayu MDF</td>
 <td>60 × 45 cm</td>
 <td><details class="comp"><summary>View components</summary><ul><li>Kayu MDF 60 × 45 cm, Rp10.000</li><li>Stiker 60 × 45 cm, Rp50.000</li><li>Cantelan, Rp2.000</li></ul></details></td>
 <td><input class="qty" type="number" min="0" value="1"></td>
-<td><input class="price" type="number" min="0" value="62000"></td>
+<td class="num">Rp 62.000</td>
 <td class="num sub">Rp 0</td>
 </tr>
-<tr data-kayu="1">
+<tr data-kayu="1" data-price="342000">
 <td>Poster Canvas + Kayu MDF</td>
 <td>MDF 60 × 45 cm, canvas 50 × 50 cm (A1)</td>
 <td><details class="comp"><summary>View components</summary><ul><li>Kayu MDF 60 × 45 cm, Rp10.000</li><li>Canvas 50 × 50 cm (A1), Rp330.000</li><li>Cantelan, Rp2.000</li></ul></details></td>
 <td><input class="qty" type="number" min="0" value="1"></td>
-<td><input class="price" type="number" min="0" value="342000"></td>
+<td class="num">Rp 342.000</td>
 <td class="num sub">Rp 0</td>
 </tr>
-<tr data-kayu="2">
+<tr data-kayu="2" data-price="257000">
 <td>Poster Canvas + Frame (Spanram)</td>
 <td>Canvas spanram</td>
 <td><details class="comp"><summary>View components</summary><ul><li>Print UV, Rp255.000</li><li>Cantelan, Rp2.000</li></ul></details></td>
 <td><input class="qty" type="number" min="0" value="1"></td>
-<td><input class="price" type="number" min="0" value="257000"></td>
+<td class="num">Rp 257.000</td>
 <td class="num sub">Rp 0</td>
 </tr>
 </tbody>
@@ -566,7 +567,7 @@ function rabCalc(){
   let kayuTotal=0;
   document.querySelectorAll("#rab-kayu-body tr").forEach(tr=>{
     const q=+String(tr.querySelector(".qty").value).replace(/\D/g,"")||0;
-    const pr=+String(tr.querySelector(".price").value).replace(/\D/g,"")||0;
+    const pr=tr.dataset.price?+tr.dataset.price:0;
     const sub=q*pr; kayuTotal+=sub;
     tr.querySelector(".sub").textContent=fmt(sub);
   });
@@ -574,7 +575,7 @@ function rabCalc(){
   const data={};
   document.querySelectorAll("#rab-body tr").forEach(tr=>{data[tr.dataset.id]={q:tr.querySelector(".qty").value};});
   data.extra=[...document.querySelectorAll("#rab-extra tr")].map(tr=>({label:tr.querySelector(".lbl").value,q:tr.querySelector(".qty").value,p:tr.querySelector(".price").value}));
-  data.kayu=[...document.querySelectorAll("#rab-kayu-body tr")].map(tr=>({q:tr.querySelector(".qty").value,p:tr.querySelector(".price").value}));
+  data.kayu=[...document.querySelectorAll("#rab-kayu-body tr")].map(tr=>({q:tr.querySelector(".qty").value}));
   try{localStorage.setItem("rab-cafe-signage",JSON.stringify(data))}catch(e){}
 }
 function fmtPriceInput(el){
@@ -596,11 +597,6 @@ ITEMS.forEach(it=>{const sv=rabSaved[it.id]||{}; rabBody.appendChild(rabRow(it.i
 document.querySelectorAll("#rab-kayu-body tr").forEach((tr,i)=>{
   const sv=(rabSaved.kayu||[])[i]||{};
   if(sv.q!==undefined)tr.querySelector(".qty").value=sv.q;
-  if(sv.p!==undefined)tr.querySelector(".price").value=sv.p;
-  const pe=tr.querySelector(".price");
-  pe.type="text"; pe.inputMode="numeric";
-  pe.value=pe.value?Number(String(pe.value).replace(/\D/g,"")).toLocaleString("id-ID"):"";
-  fmtPriceInput(pe);
   tr.addEventListener("input",rabCalc);
 });
 document.getElementById("rab-add").addEventListener("click",()=>{document.getElementById("rab-extra").appendChild(rabRow("x"+Math.random().toString(36).slice(2),"Other costs","",1,"",true));rabCalc();});
