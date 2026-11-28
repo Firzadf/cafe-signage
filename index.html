@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signage Cafe — 14 Poster dan Penanda</title>
+<meta name="description" content="Presentasi 14 desain poster dan penanda untuk cafe dan coffee shop. Poster kayu, kanvas, dan akrilik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#fffdf7; --ink:#1c1a17; --accent:#ff6a29; --yellow:#ffd200;
+  --blue:#93b2d6; --green:#9dd697; --pale:#dff1dc; --black:#231f20;
+  --line:#1c1a17; --muted:#5c564e; --card:#ffffff;
+  --font-display:"Archivo",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-display);line-height:.95;letter-spacing:-.03em;margin:0;overflow-wrap:break-word;min-width:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 32px}}
+header.top{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:2px solid var(--ink)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.wordmark{font-family:var(--font-display);font-weight:900;font-size:22px;letter-spacing:-.03em;text-decoration:none}
+.wordmark span{color:var(--accent)}
+.top nav{display:flex;gap:18px;font-weight:600;font-size:15px}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+.count-badge{background:var(--ink);color:#fff;font-family:var(--font-display);font-weight:800;padding:8px 12px;border-radius:999px;font-size:14px;white-space:nowrap}
+@media(max-width:640px){.top nav{display:none}}
+.hero{padding:64px 0 40px}
+.hero h1{font-size:clamp(52px,9vw,118px);font-weight:900;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:clamp(18px,2.4vw,24px);max-width:640px;margin:22px 0 0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;background:#fff}
+.chip b{font-family:var(--font-display)}
+.hero-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.hero-strip figure{margin:0}
+.hero-strip img{width:100%;height:150px;object-fit:cover;border:2px solid var(--ink)}
+@media(max-width:760px){.hero-strip{grid-template-columns:repeat(2,1fr)}.hero-strip img{height:120px}}
+section{padding:56px 0}
+section h2{font-size:clamp(34px,5vw,56px);font-weight:900;text-transform:uppercase;margin-bottom:12px}
+section .intro{max-width:680px;margin:0 0 28px;color:var(--muted)}
+.toolbar{position:sticky;top:57px;z-index:15;background:var(--ground);padding:14px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.fbtn{border:2px solid var(--ink);background:#fff;padding:9px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.materials{display:flex;gap:8px;align-items:center}
+.materials .lbl{font-weight:600;font-size:14px;margin-right:2px}
+.mbtn{border:2px solid var(--ink);background:#fff;padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.mbtn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:2px solid var(--ink);text-align:left;padding:0;display:flex;flex-direction:column}
+.card:hover{box-shadow:6px 6px 0 var(--ink)}
+.card .stage{padding:18px;background:#f3efe6}
+.card .stage .frame{position:relative;background:#fff}
+.card img.poster{width:100%;height:auto}
+/* Material frames */
+.frame{border:2px solid var(--ink)}
+body[data-material="kayu"] .frame{border:12px solid #7a4a21;outline:2px solid var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+body[data-material="kanvas"] .frame{border:14px solid #f6f1e3;outline:2px solid var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.14)}
+body[data-material="akrilik"] .frame{border:3px solid rgba(28,26,23,.9);box-shadow:0 12px 28px rgba(0,0,0,.16)}
+body[data-material="akrilik"] .frame::before,body[data-material="akrilik"] .frame::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#d9d9d9;border:2px solid var(--ink);z-index:2}
+body[data-material="akrilik"] .frame::before{top:8px;left:8px}
+body[data-material="akrilik"] .frame::after{top:8px;right:8px}
+.card .body{padding:18px 18px 20px;border-top:2px solid var(--ink);flex:1}
+.card h3{font-size:24px;text-transform:uppercase}
+.card .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px}
+.tag{border:1.5px solid var(--ink);border-radius:999px;padding:4px 10px;font-weight:600;background:#fff}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);display:inline-block;vertical-align:-3px;margin-right:6px}
+.card .note{margin:12px 0 0;color:var(--muted);font-size:15px}
+.card[hidden]{display:none}
+.material-note{margin-top:16px;font-size:15px;color:var(--muted);max-width:720px}
+.material-note b{color:var(--ink)}
+.bahan{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:760px){.bahan{grid-template-columns:1fr}}
+.bahan article{border:2px solid var(--ink);padding:24px;background:#fff}
+.bahan article h3{font-size:26px;text-transform:uppercase;margin-bottom:10px}
+.bahan .swatch{height:64px;border:2px solid var(--ink);margin-bottom:16px}
+.swatch.kayu{background:#7a4a21}
+.swatch.kanvas{background:#f6f1e3}
+.swatch.akrilik{background:#eef4f6}
+.excluded{border:2px solid var(--ink);background:var(--ink);color:#fff;padding:28px}
+.excluded h2{color:#fff}
+.excluded ul{margin:16px 0 0;padding-left:20px;font-size:18px;line-height:1.7}
+.excluded p{color:#e8e2d8;max-width:720px}
+.how ol{font-size:18px;line-height:1.7;max-width:760px;padding-left:22px}
+footer{border-top:2px solid var(--ink);padding:36px 0 48px}
+footer .big{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,8vw,96px);line-height:.9;text-transform:uppercase;letter-spacing:-.03em}
+footer p{color:var(--muted);max-width:720px}
+footer a{font-weight:600}
+dialog{border:2px solid var(--ink);padding:0;max-width:min(920px,94vw);width:920px;background:var(--ground)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:2px solid var(--ink)}
+.dlg-head h3{font-size:26px;text-transform:uppercase}
+.dlg-body{padding:20px}
+.dlg-body .frame{max-width:720px;margin:0 auto}
+.dlg-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.btn{display:inline-block;border:2px solid var(--ink);background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px}
+.btn.ghost{background:#fff;color:var(--ink)}
+.close-x{border:2px solid var(--ink);background:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;font-weight:800;line-height:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-material="kayu">
+<header class="top"><div class="wrap top-in">
+<a class="wordmark" href="#">Signage<span>Cafe</span></a>
+<nav><a href="#koleksi">Koleksi</a><a href="#bahan">Bahan</a><a href="#tidak-masuk">Yang tidak masuk</a><a href="#cara-baca">Cara baca</a></nav>
+<span class="count-badge">14 desain</span>
+</div></header>
+
+<main>
+<section class="hero wrap">
+<h1>Penanda cafe,<br>siap <em>ditempel.</em></h1>
+<p class="lead">14 desain poster dan penanda untuk cafe dan coffee shop. Tampilannya tetap sama seperti file aslinya di Drive, tinggal pilih bahan: kayu, kanvas, atau akrilik.</p>
+<div class="hero-meta">
+<span class="chip"><b>14</b> desain masuk</span>
+<span class="chip"><b>4</b> item dicoret owner</span>
+<span class="chip">Ukuran sesuai nama file di Drive</span>
+<span class="chip">Desain asli, bukan tiruan</span>
+</div>
+<div class="hero-strip" aria-label="Cuplikan desain">
+<figure><img src="img/cashier.jpg" alt="Poster Cashier"></figure>
+<figure><img src="img/free-wifi.jpg" alt="Poster Free Wifi"></figure>
+<figure><img src="img/prayer-room.jpg" alt="Poster Prayer Room"></figure>
+<figure><img src="img/pick-up-here.jpg" alt="Poster Pick Up Here"></figure>
+</div>
+</section>
+
+<section id="koleksi" class="wrap">
+<h2>Koleksi</h2>
+<p class="intro">Klik satu kartu untuk melihat ukuran penuh. Ganti bahan di bawah untuk melihat ilustrasi yang sama di kayu, kanvas, atau akrilik.</p>
+<div class="toolbar">
+<div class="filters" role="group" aria-label="Filter kategori">
+<button class="fbtn" data-filter="all" aria-pressed="true">Semua</button>
+<button class="fbtn" data-filter="layanan" aria-pressed="false">Layanan</button>
+<button class="fbtn" data-filter="area" aria-pressed="false">Area</button>
+<button class="fbtn" data-filter="aturan" aria-pressed="false">Aturan</button>
+</div>
+<div class="materials" role="group" aria-label="Pilih bahan">
+<span class="lbl">Bahan:</span>
+<button class="mbtn" data-material="kayu" aria-pressed="true">Kayu</button>
+<button class="mbtn" data-material="kanvas" aria-pressed="false">Kanvas</button>
+<button class="mbtn" data-material="akrilik" aria-pressed="false">Akrilik</button>
+</div>
+</div>
+<p class="material-note" id="material-note"><b>Kayu:</b> bingkai kayu tebal, cocok untuk penanda yang mau terasa hangat dan kokoh.</p>
+
+<div class="grid" id="grid">
+<!-- cards injected by JS from data below, so the list stays in one place -->
+</div>
+</section>
+
+<section id="bahan" class="wrap">
+<h2>Tiga bahan, satu desain</h2>
+<p class="intro">Ilustrasi bahan di halaman ini hanya untuk membayangkan hasil akhirnya. Desain, warna, dan ukuran tetap mengikuti file aslinya.</p>
+<div class="bahan">
+<article><div class="swatch kayu"></div><h3>Kayu</h3><p>Tampilan paling hangat. Cocok untuk penanda pintu, area duduk, dan sudut foto. Bingkai tebal membuat poster lebar tetap terbaca dari jauh.</p></article>
+<article><div class="swatch kanvas"></div><h3>Kanvas</h3><p>Tampilan paling lembut. Cocok untuk poster potret di dinding dalam ruangan, seperti Prayer Room, Toilet, dan Smoking Area.</p></article>
+<article><div class="swatch akrilik"></div><h3>Akrilik</h3><p>Tampilan paling bersih dan modern. Cocok untuk Cashier, Pick Up Here, dan Reserved, karena teksnya harus langsung terbaca.</p></article>
+</div>
+</section>
+
+<section id="tidak-masuk" class="wrap">
+<div class="excluded">
+<h2>Yang tidak masuk</h2>
+<p>Sesuai catatan owner, empat item ini tidak ditampilkan di presentasi ini.</p>
+<ul>
+<li><b>Dorong</b></li>
+<li><b>Tarik</b> — foldernya tidak ada di Drive yang dibagikan, jadi tidak ada file yang bisa ditampilkan.</li>
+<li><b>Geser</b></li>
+<li><b>Stiker Cermin Cembung</b></li>
+</ul>
+</div>
+</section>
+
+<section id="cara-baca" class="wrap how">
+<h2>Cara baca ukuran</h2>
+<ol>
+<li>Angka di tiap kartu diambil dari nama file di Drive, contohnya <b>15 × 5</b> untuk Cashier dan <b>10 × 12</b> untuk Toilet.</li>
+<li>File di Drive tidak menuliskan satuannya, jadi halaman ini tidak menebak satuan. Konfirmasi satuan dan skala cetak dengan owner sebelum produksi.</li>
+<li>Tiap folder di Drive berisi tiga file: desain berukuran, teks desain, dan ikon. Halaman ini menampilkan file desain berukurannya.</li>
+<li>Untuk file asli lengkap, buka folder Drive di bawah.</li>
+</ol>
+<p><a class="btn" href="https://drive.google.com/drive/folders/12iBwjGcUZuewMdp6wfKYFd-WfJ3KpI9x" target="_blank" rel="noopener">Buka folder Drive</a></p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<div class="big">Signage<br>Cafe</div>
+<p>Presentasi ini dibuat dari file di <a href="https://drive.google.com/drive/folders/12iBwjGcUZuewMdp6wfKYFd-WfJ3KpI9x" target="_blank" rel="noopener">folder Drive yang dibagikan</a>. Desain dan gambar adalah milik pembuatnya. Tidak ada harga, nama cafe, atau klaim lain yang ditambahkan di halaman ini.</p>
+<p>14 desain: Cashier, Pick Up Here, Free Wifi, Photobooth, Merchandise Corner, Toilet, Prayer Room, Shower Room, Locker Area, Smoking Area, Indoor Smoking Area, Reserved, Staff Only, No Outside Food and Beverage Allowed.</p>
+</div></footer>
+
+<dialog id="dlg">
+<div class="dlg-head"><h3 id="dlg-title">Judul</h3><button class="close-x" id="dlg-close" aria-label="Tutup">×</button></div>
+<div class="dlg-body">
+<div class="frame"><img class="poster" id="dlg-img" src="" alt=""></div>
+<div class="dlg-meta" id="dlg-meta"></div>
+<p style="text-align:center;color:var(--muted)" id="dlg-note"></p>
+<div class="dlg-actions">
+<a class="btn" id="dlg-drive" href="#" target="_blank" rel="noopener">Buka file asli di Drive</a>
+<button class="btn ghost" id="dlg-close2">Tutup</button>
+</div>
+</div>
+</dialog>
+
+<script>
+const ITEMS=[
+{id:"cashier",name:"Cashier",size:"15 × 5",format:"Lebar",cat:"layanan",color:"#ff6a29",note:"Ikon gelas dengan tulisan Ladi Lass di desain aslinya.",drive:"https://drive.google.com/drive/folders/1NB39zilNHwAGlRLtKsrzN4G2VpEaN_7q"},
+{id:"pick-up-here",name:"Pick Up Here",size:"8 × 9",format:"Potret",cat:"layanan",color:"#231f20",note:"Hitam polos dengan panah bawah. Paling kontras dari semua desain.",drive:"https://drive.google.com/drive/folders/1XI3K6arw2AVD7miObyCtG5Wp-Sc-pKe9"},
+{id:"free-wifi",name:"Free Wifi",size:"10 × 12",format:"Potret",cat:"layanan",color:"#ffd200",note:"Kuning terang dengan ikon laptop dan sinyal wifi.",drive:"https://drive.google.com/drive/folders/1DOFhSBivMgLPkZuz3axljPxAlctCpkc3"},
+{id:"photobooth",name:"Photobooth",size:"18 × 5",format:"Lebar",cat:"layanan",color:"#dff1dc",note:"Hijau pucat, format paling lebar bersama Merchandise Corner dan Reserved.",drive:"https://drive.google.com/drive/folders/1zW5qwreaGb-VYQ0qvkR28t-t8QK_smU6"},
+{id:"merch-corner",name:"Merchandise Corner",size:"18 × 5",format:"Lebar",cat:"layanan",color:"#dff1dc",note:"Hijau pucat dengan ilustrasi mobil merchandise.",drive:"https://drive.google.com/drive/folders/1D-OsMGcKOyn5flScDGMIWExk-xI2Jtbe"},
+{id:"toilet",name:"Toilet",size:"10 × 12",format:"Potret",cat:"area",color:"#ff6a29",note:"Oranye dengan ikon sendok dan garpu di desain aslinya.",drive:"https://drive.google.com/drive/folders/1MD5cxYAcDAdii7VTwdcHMTFEx-Ei49IY"},
+{id:"prayer-room",name:"Prayer Room",size:"10 × 12",format:"Potret",cat:"area",color:"#9dd697",note:"Hijau muda dengan ikon masjid.",drive:"https://drive.google.com/drive/folders/1bwuVolzfQkSTtELmmVEG9d3TN8cTFLG9"},
+{id:"shower-room",name:"Shower Room",size:"15 × 5",format:"Lebar",cat:"area",color:"#ffd200",note:"Kuning dengan ilustrasi karakter mandi.",drive:"https://drive.google.com/drive/folders/10McZekT4ZFV_yEnhHF0ApPkefpExSchg"},
+{id:"locker-area",name:"Locker Area",size:"15 × 5",format:"Lebar",cat:"area",color:"#93b2d6",note:"Biru muda dengan ilustrasi loker.",drive:"https://drive.google.com/drive/folders/1IrVJIHqpgU1Cq6WFO9B-M-rpcleqePRL"},
+{id:"smoking-area",name:"Smoking Area",size:"10 × 12",format:"Potret",cat:"area",color:"#9dd697",note:"Hijau muda dengan karakter merokok.",drive:"https://drive.google.com/drive/folders/1-0n1akZijzySRiiqVEleFQkVfSW_A0fc"},
+{id:"smoking-indoor",name:"Indoor Smoking Area",size:"10 × 12",format:"Potret",cat:"area",color:"#ff6a29",note:"Oranye. Subteks di desain aslinya: Vape and Iqos Only.",drive:"https://drive.google.com/drive/folders/14iSVBuA4Ot9Ybk-vNvHD4x-pyCAd3dkg"},
+{id:"reserved",name:"Reserved",size:"18 × 5",format:"Lebar",cat:"aturan",color:"#93b2d6",note:"Biru muda dengan ikon kartu meja tersenyum.",drive:"https://drive.google.com/drive/folders/1FEqx3ZxP9PKEFx5XZ5H4aEfjZ4ApGUvl"},
+{id:"staff-only",name:"Staff Only",size:"15 × 5",format:"Lebar",cat:"aturan",color:"#ff6a29",note:"Oranye dengan ilustrasi staf.",drive:"https://drive.google.com/drive/folders/1gXiQC6UlPJpn6OnjMJA3FGpW7r3AQMRK"},
+{id:"no-outside-food",name:"No Outside Food & Beverage Allowed",size:"20 × 13",format:"Lanskap",cat:"aturan",color:"#93b2d6",note:"Ukuran terbesar di koleksi ini. Biru muda dengan ikon makanan dan minuman dicoret.",drive:"https://drive.google.com/drive/folders/1mNeTyNnEChg-D4IknKNLucrEZbhwObkX"}
+];
+const catLabel={layanan:"Layanan",area:"Area",aturan:"Aturan"};
+const grid=document.getElementById("grid");
+ITEMS.forEach(it=>{
+  const b=document.createElement("button");
+  b.className="card"; b.dataset.cat=it.cat; b.type="button";
+  b.innerHTML=`<span class="stage"><span class="frame" style="display:block"><img class="poster" src="img/${it.id}.jpg" alt="Poster ${it.name}" loading="lazy"></span></span>
+  <span class="body"><h3>${it.name}</h3>
+  <span class="meta"><span class="tag">Ukuran ${it.size}</span><span class="tag">${it.format}</span><span class="tag">${catLabel[it.cat]}</span><span class="tag"><span class="dot" style="background:${it.color}"></span>${it.color}</span></span>
+  <p class="note">${it.note}</p></span>`;
+  b.addEventListener("click",()=>openDlg(it));
+  grid.appendChild(b);
+});
+const dlg=document.getElementById("dlg");
+function openDlg(it){
+  document.getElementById("dlg-title").textContent=it.name;
+  const img=document.getElementById("dlg-img"); img.src=`img/${it.id}.jpg`; img.alt=`Poster ${it.name}`;
+  document.getElementById("dlg-meta").innerHTML=`<span class="tag">Ukuran ${it.size}</span><span class="tag">${it.format}</span><span class="tag">${catLabel[it.cat]}</span><span class="tag"><span class="dot" style="background:${it.color}"></span>${it.color}</span>`;
+  document.getElementById("dlg-note").textContent=it.note;
+  document.getElementById("dlg-drive").href=it.drive;
+  dlg.showModal();
+}
+document.getElementById("dlg-close").addEventListener("click",()=>dlg.close());
+document.getElementById("dlg-close2").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+document.querySelectorAll(".fbtn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".fbtn").forEach(x=>x.setAttribute("aria-pressed","false"));
+    btn.setAttribute("aria-pressed","true");
+    const f=btn.dataset.filter;
+    document.querySelectorAll(".card").forEach(c=>{c.hidden = f!=="all" && c.dataset.cat!==f;});
+  });
+});
+const matNotes={
+kayu:"<b>Kayu:</b> bingkai kayu tebal, cocok untuk penanda yang mau terasa hangat dan kokoh.",
+kanvas:"<b>Kanvas:</b> bingkai kanvas lembut, cocok untuk poster potret di dinding dalam ruangan.",
+akrilik:"<b>Akrilik:</b> panel bening dengan baut di sudut, cocok untuk penanda yang harus langsung terbaca."
+};
+document.querySelectorAll(".mbtn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".mbtn").forEach(x=>x.setAttribute("aria-pressed","false"));
+    btn.setAttribute("aria-pressed","true");
+    document.body.dataset.material=btn.dataset.material;
+    document.getElementById("material-note").innerHTML=matNotes[btn.dataset.material];
+  });
+});
+</script>
+</body>
+</html>
