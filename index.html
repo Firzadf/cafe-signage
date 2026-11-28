@@ -41,10 +41,10 @@ header.top{position:sticky;top:0;z-index:20;background:var(--ground);border-bott
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .chip{border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;background:#fff}
 .chip b{font-family:var(--font-display)}
-.hero-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
-.hero-strip figure{margin:0}
-.hero-strip img{width:100%;height:150px;object-fit:cover;border:2px solid var(--ink)}
-@media(max-width:760px){.hero-strip{grid-template-columns:repeat(2,1fr)}.hero-strip img{height:120px}}
+.hero-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;background:#171716;padding:28px 20px;align-items:center}
+.hero-strip figure{margin:0;display:flex;justify-content:center}
+.hero-strip img{width:100%;height:auto;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.45);box-shadow:0 20px 36px rgba(0,0,0,.55);transform:perspective(900px) rotateX(3deg) rotateY(-5deg)}
+@media(max-width:760px){.hero-strip{grid-template-columns:repeat(2,1fr)}}
 section{padding:56px 0}
 section h2{font-size:clamp(34px,5vw,56px);font-weight:900;text-transform:uppercase;margin-bottom:12px}
 section .intro{max-width:680px;margin:0 0 28px;color:var(--muted)}
@@ -61,17 +61,19 @@ section .intro{max-width:680px;margin:0 0 28px;color:var(--muted)}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:2px solid var(--ink);text-align:left;padding:0;display:flex;flex-direction:column}
 .card:hover{box-shadow:6px 6px 0 var(--ink)}
-.card .stage{padding:18px;background:#f3efe6}
-.card .stage .frame{position:relative;background:#fff}
-.card img.poster{width:100%;height:auto}
-/* Material frames */
-.frame{border:2px solid var(--ink)}
-body[data-material="kayu"] .frame{border:12px solid #7a4a21;outline:2px solid var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.18)}
-body[data-material="kanvas"] .frame{border:14px solid #f6f1e3;outline:2px solid var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.14)}
-body[data-material="akrilik"] .frame{border:3px solid rgba(28,26,23,.9);box-shadow:0 12px 28px rgba(0,0,0,.16)}
-body[data-material="akrilik"] .frame::before,body[data-material="akrilik"] .frame::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#d9d9d9;border:2px solid var(--ink);z-index:2}
-body[data-material="akrilik"] .frame::before{top:8px;left:8px}
-body[data-material="akrilik"] .frame::after{top:8px;right:8px}
+.card .stage{padding:30px 20px;background:#171716;display:flex;align-items:center;justify-content:center;min-height:230px}
+.card .stage .frame{position:relative;background:#fff;width:100%}
+.card img.poster{width:100%;height:100%;object-fit:cover;display:block}
+/* Mockup akrilik: panel mengkilap di atas latar gelap, seperti referensi */
+.frame{border-radius:10px;overflow:hidden}
+body[data-material="akrilik"] .frame{border:1px solid rgba(255,255,255,.45);border-bottom:3px solid rgba(255,255,255,.55);transform:perspective(900px) rotateX(3deg) rotateY(-5deg);box-shadow:0 26px 44px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.45);transition:transform .35s ease,box-shadow .35s ease}
+body[data-material="akrilik"] .card:hover .frame,body[data-material="akrilik"] .dlg-body .frame{transform:perspective(900px) rotateX(0deg) rotateY(0deg)}
+body[data-material="akrilik"] .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.30) 44%,rgba(255,255,255,.07) 52%,transparent 64%);pointer-events:none}
+body[data-material="akrilik"] .frame::before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#e8e8e8;border:2px solid rgba(0,0,0,.35);z-index:2;top:9px;left:9px}
+body[data-material="kayu"] .card .stage{background:#f3efe6}
+body[data-material="kayu"] .frame{border:12px solid #7a4a21;outline:2px solid var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.18);border-radius:2px}
+body[data-material="kanvas"] .card .stage{background:#f3efe6}
+body[data-material="kanvas"] .frame{border:14px solid #f6f1e3;outline:2px solid var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.14);border-radius:2px}
 .card .body{padding:18px 18px 20px;border-top:2px solid var(--ink);flex:1}
 .card h3{font-size:24px;text-transform:uppercase}
 .card .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px}
@@ -102,8 +104,10 @@ dialog{border:2px solid var(--ink);padding:0;max-width:min(920px,94vw);width:920
 dialog::backdrop{background:rgba(0,0,0,.65)}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:2px solid var(--ink)}
 .dlg-head h3{font-size:26px;text-transform:uppercase}
-.dlg-body{padding:20px}
+.dlg-body{padding:20px;background:#171716}
 .dlg-body .frame{max-width:720px;margin:0 auto}
+.dlg-body .frame.portrait{max-width:340px}
+.dlg-body p{color:#e8e2d8}
 .dlg-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
 .dlg-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 .btn{display:inline-block;border:2px solid var(--ink);background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px}
@@ -122,7 +126,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <main>
 <section class="hero wrap">
 <h1>Penanda akrilik<br>untuk <em>cafe.</em></h1>
-<p class="lead">14 desain poster dan penanda untuk cafe dan coffee shop, semuanya dibuat dari akrilik. Tampilannya tetap sama seperti file aslinya di Drive.</p>
+<p class="lead">14 desain poster dan penanda untuk cafe dan coffee shop, semuanya dibuat dari akrilik. Di bawah ini desain dari Drive sudah dipasang ke mockup akrilik, dengan ukuran panel yang mengikuti ukuran aslinya.</p>
 <div class="hero-meta">
 <span class="chip"><b>14</b> desain masuk</span>
 <span class="chip"><b>4</b> item dicoret owner</span>
@@ -164,7 +168,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 
 <section id="bahan" class="wrap">
 <h2>Tiga bahan, satu desain</h2>
-<p class="intro">Semua 14 desain di halaman ini dibuat dari akrilik. Itu bagian lu. Kayu dan kanvas dikerjakan teman lu, dan nanti dimasukkan ke website ini juga sebagai pilihan bahan.</p>
+<p class="intro">Semua 14 desain di halaman ini dibuat dari akrilik dan ditampilkan sebagai mockup akrilik: panel mengkilap di atas latar gelap, dengan rasio panel yang mengikuti ukuran aslinya. Itu bagian lu. Kayu dan kanvas dikerjakan teman lu, dan nanti dimasukkan ke website ini juga sebagai pilihan bahan.</p>
 <div class="bahan">
 <article><div class="swatch akrilik"></div><h3>Akrilik</h3><p><b>Bagian lu.</b> Tampilan paling bersih dan modern. Cocok untuk Cashier, Pick Up Here, dan Reserved, karena teksnya harus langsung terbaca.</p></article>
 <article><div class="swatch kayu"></div><h3>Kayu</h3><p><b>Bagian teman lu, segera masuk.</b> Tampilan paling hangat. Cocok untuk penanda pintu, area duduk, dan sudut foto.</p></article>
@@ -208,7 +212,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <div class="dlg-body">
 <div class="frame"><img class="poster" id="dlg-img" src="" alt=""></div>
 <div class="dlg-meta" id="dlg-meta"></div>
-<p style="text-align:center;color:var(--muted)" id="dlg-note"></p>
+<p style="text-align:center;color:#e8e2d8" id="dlg-note"></p>
 <div class="dlg-actions">
 <a class="btn" id="dlg-drive" href="#" target="_blank" rel="noopener">Buka file asli di Drive</a>
 <button class="btn ghost" id="dlg-close2">Tutup</button>
@@ -238,7 +242,9 @@ const grid=document.getElementById("grid");
 ITEMS.forEach(it=>{
   const b=document.createElement("button");
   b.className="card"; b.dataset.cat=it.cat; b.type="button";
-  b.innerHTML=`<span class="stage"><span class="frame" style="display:block"><img class="poster" src="img/${it.id}.jpg" alt="Poster ${it.name}"></span></span>
+  const ratio=it.size.replace(" × "," / ");
+  const portrait=it.format==="Potret";
+  b.innerHTML=`<span class="stage"><span class="frame" style="display:block;aspect-ratio:${ratio};${portrait?"max-width:270px;":""}"><img class="poster" src="img/${it.id}.jpg" alt="Poster ${it.name}"></span></span>
   <span class="body"><h3>${it.name}</h3>
   <span class="meta"><span class="tag">Ukuran ${it.size}</span><span class="tag">${it.format}</span><span class="tag">${catLabel[it.cat]}</span><span class="tag"><span class="dot" style="background:${it.color}"></span>${it.color}</span></span>
   <p class="note">${it.note}</p></span>`;
@@ -249,6 +255,7 @@ const dlg=document.getElementById("dlg");
 function openDlg(it){
   document.getElementById("dlg-title").textContent=it.name;
   const img=document.getElementById("dlg-img"); img.src=`img/${it.id}.jpg`; img.alt=`Poster ${it.name}`;
+  const fr=img.closest(".frame"); fr.style.aspectRatio=it.size.replace(" × "," / "); fr.classList.toggle("portrait", it.format==="Potret");
   document.getElementById("dlg-meta").innerHTML=`<span class="tag">Ukuran ${it.size}</span><span class="tag">${it.format}</span><span class="tag">${catLabel[it.cat]}</span><span class="tag"><span class="dot" style="background:${it.color}"></span>${it.color}</span>`;
   document.getElementById("dlg-note").textContent=it.note;
   document.getElementById("dlg-drive").href=it.drive;
