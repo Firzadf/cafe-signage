@@ -9,11 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Montserrat:wght@700;800;900&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&family=Titan+One&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Heyam";src:url("fonts/heyam.woff2") format("woff2"),url("fonts/Heyam.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 :root{
   --ground:#ffffff; --ink:#000000; --muted:#878787; --paper:#f6f6f6; --green:#189e48; --orange:#ff6a29;
   --font-art:"Baloo 2",system-ui,sans-serif; --font-head:"Montserrat",system-ui,sans-serif;
   --font-serif:"Cormorant Garamond",Georgia,serif; --font-body:"DM Sans",system-ui,sans-serif;
-  --font-micro:"Inter",system-ui,sans-serif; --font-grafiti:"Titan One",system-ui,sans-serif;
+  --font-micro:"Inter",system-ui,sans-serif; --font-grafiti:"Heyam","Titan One",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -119,6 +120,8 @@ h2 .art{font-family:var(--font-art);font-weight:800;color:var(--orange)}
 .fill.g{background:#9dd697;color:#000;transform:rotate(1.5deg)}
 .fill.k{background:#231f20;color:#fff;transform:rotate(-2deg)}
 .showcase .fill{margin-bottom:16px}
+.fill.vert{writing-mode:vertical-rl;text-orientation:upright;min-height:340px}
+.fill.diag{transform:rotate(-5deg);min-height:280px}
 .card{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;display:block;width:100%;break-inside:avoid;margin:0 0 32px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .25s ease}
 .card:hover{--ty:-4px}
 .card .stage{display:block;background:#fff}
@@ -524,6 +527,7 @@ ITEMS.forEach((it,idx)=>{
   const fl=FILLS[idx];
   if(fl){const d=document.createElement("div");d.className="fill "+fl.cls+(fl.small?" small":"")+(fl.tall?" tall":"");d.setAttribute("aria-hidden","true");d.innerHTML=`<span>${fl.word}</span><span class="doodle">✦</span>`;grid.appendChild(d);}
 });
+[{cls:"o",word:"AYO NGOPI",extra:"diag"},{cls:"k",word:"RUMAH BARU",extra:"vert"}].forEach(f=>{const d=document.createElement("div");d.className="fill "+f.cls+" "+f.extra;d.setAttribute("aria-hidden","true");d.innerHTML=`<span>${f.word}</span><span class="doodle">✦</span>`;grid.appendChild(d);});
 const dlg=document.getElementById("dlg");
 function openDlg(it){
   document.getElementById("dlg-title").textContent=it.name;
