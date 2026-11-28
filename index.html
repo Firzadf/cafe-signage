@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Montserrat:wght@700;800;900&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ground:#ffffff; --ink:#000000; --muted:#878787; --paper:#f6f6f6; --green:#189e48;
+  --ground:#ffffff; --ink:#000000; --muted:#878787; --paper:#f6f6f6; --green:#189e48; --orange:#ff6a29;
   --font-art:"Baloo 2",system-ui,sans-serif; --font-head:"Montserrat",system-ui,sans-serif;
   --font-serif:"Cormorant Garamond",Georgia,serif; --font-body:"DM Sans",system-ui,sans-serif;
   --font-micro:"Inter",system-ui,sans-serif;
@@ -20,6 +20,8 @@ html,body{overflow-x:clip}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
 img{max-width:100%}
 a{color:inherit}
+a:hover{color:var(--orange)}
+::selection{background:var(--orange);color:#fff}
 .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
 section{padding:64px 0}
 h1,h2,h3{margin:0}
@@ -28,7 +30,7 @@ h2 .art{font-family:var(--font-art);font-weight:800}
 .intro{font-size:16px;line-height:1.6;max-width:720px;margin-top:16px}
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
 .reveal.in{opacity:1;transform:none}
-#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--ink);z-index:50}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--orange);z-index:50}
 /* header split */
 .top{position:sticky;top:0;z-index:20;background:var(--ground)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 32px;max-width:1280px;margin:0 auto}
@@ -57,6 +59,7 @@ h2 .art{font-family:var(--font-art);font-weight:800}
 .chip{background:var(--paper);border-radius:9999px;padding:8px 16px;font-size:14px}
 .hero-cta{margin-top:28px}
 .btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:50px}
+.btn.orange{background:var(--orange);border-color:var(--orange)}
 .btn.ghost{background:#fff;color:var(--ink)}
 .collage{display:grid;grid-template-columns:1.15fr .75fr 1fr .9fr;gap:16px;margin-top:48px;align-items:start}
 .collage figure{margin:0}
@@ -96,7 +99,7 @@ h2 .art{font-family:var(--font-art);font-weight:800}
 .toolbar{position:sticky;top:64px;z-index:10;background:var(--ground);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:14px 0}
 .filters,.materials{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .fbtn,.mbtn{border:0;background:var(--paper);font-family:var(--font-body);font-size:14px;padding:8px 16px;border-radius:9999px;cursor:pointer}
-.fbtn[aria-pressed="true"],.mbtn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.fbtn[aria-pressed="true"],.mbtn[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
 .lbl{font-size:14px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px;margin-top:28px;align-items:start}
 .card{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .25s ease}
@@ -114,7 +117,7 @@ body[data-material="kanvas"] .card .frame{background:#f2ede3;padding:14px}
 .card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tag{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border-radius:9999px;padding:6px 12px;font-family:var(--font-micro);font-size:12px}
 .tag .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.card .rec{margin:10px 0 0;font-size:14px;font-weight:700}
+.card .rec{margin:10px 0 0;font-size:14px;font-weight:700;border-left:3px solid var(--orange);padding-left:10px}
 .card .note{margin:10px 0 0;font-size:15px;line-height:1.6}
 /* bahan: kolom naik turun, heading tengah */
 #bahan h2,#bahan .intro{text-align:center;margin-left:auto;margin-right:auto}
@@ -132,7 +135,7 @@ body[data-material="kanvas"] .card .frame{background:#f2ede3;padding:14px}
 /* RAB */
 #rab h2,#rab .intro{text-align:center;margin-left:auto;margin-right:auto}
 .rab-wrap{overflow:auto;max-inline-size:100%;container-type:inline-size;margin-top:32px}
-.rab-wrap:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rab-wrap:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 caption{text-align:left;font-family:var(--font-head);font-weight:800;font-size:20px;padding:0 0 12px}
 thead th{position:sticky;top:0;background:var(--ink);color:#fff;font-family:var(--font-micro);font-size:12px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:12px}
@@ -237,7 +240,7 @@ dialog::backdrop{background:rgba(0,0,0,.5);overflow:hidden;overscroll-behavior:c
 <span class="chip">Semua akrilik</span>
 <span class="chip">Desain asli, bukan tiruan</span>
 </div>
-<div class="hero-cta"><a class="btn" href="#koleksi">Lihat koleksi</a></div>
+<div class="hero-cta"><a class="btn orange" href="#koleksi">Lihat koleksi</a></div>
 <div class="collage" aria-label="Mockup akrilik">
 <figure><img src="img/mockup-cashier.jpg" alt="Mockup akrilik Cashier di dinding cafe"></figure>
 <figure><img src="img/mockup-free-wifi.jpg" alt="Mockup akrilik Free Wifi di dinding cafe"></figure>
