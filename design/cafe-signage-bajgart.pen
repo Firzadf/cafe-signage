@@ -182,7 +182,7 @@
           "fill": "#000000",
           "textGrowth": "fixed-width",
           "width": 1000,
-          "content": "Penanda akrilik",
+          "content": "Acrylic signage",
           "fontFamily": "Georgia",
           "fontSize": 72,
           "fontWeight": "300"
@@ -196,7 +196,7 @@
           "fill": "#000000",
           "textGrowth": "fixed-width",
           "width": 1000,
-          "content": "untuk Rumah Baru.",
+          "content": "for Rumah Baru.",
           "fontFamily": "Georgia",
           "fontSize": 72,
           "fontWeight": "300"
