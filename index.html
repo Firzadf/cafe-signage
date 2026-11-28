@@ -7,13 +7,13 @@
 <meta name="description" content="Custom acrylic signage untuk Rumah Baru. 14 designs, installed mockups, lukisan Lad n Lass di kayu dan kanvas, plus RAB transparan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Montserrat:wght@700;800;900&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Montserrat:wght@700;800;900&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&family=Titan+One&display=swap" rel="stylesheet">
 <style>
 :root{
   --ground:#ffffff; --ink:#000000; --muted:#878787; --paper:#f6f6f6; --green:#189e48; --orange:#ff6a29;
   --font-art:"Baloo 2",system-ui,sans-serif; --font-head:"Montserrat",system-ui,sans-serif;
   --font-serif:"Cormorant Garamond",Georgia,serif; --font-body:"DM Sans",system-ui,sans-serif;
-  --font-micro:"Inter",system-ui,sans-serif;
+  --font-micro:"Inter",system-ui,sans-serif; --font-grafiti:"Titan One",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -106,9 +106,10 @@ h2 .art{font-family:var(--font-art);font-weight:800;color:var(--orange)}
 .fbtn[aria-pressed="true"],.mbtn[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
 .lbl{font-size:14px;color:var(--muted)}
 .grid{columns:3;column-gap:24px;margin-top:28px}
-.fill{break-inside:avoid;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-family:var(--font-art);font-weight:800;text-transform:uppercase;line-height:.95;font-size:clamp(30px,3vw,46px);padding:32px 16px;margin:0 0 32px;min-height:200px}
+.fill{break-inside:avoid;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-family:var(--font-grafiti);font-weight:400;text-transform:uppercase;line-height:1.05;font-size:clamp(28px,2.8vw,42px);padding:32px 16px;margin:0 0 32px;min-height:200px}
+.fill.tall{min-height:280px}
 .fill .doodle{font-size:28px}
-.fill.small{font-size:clamp(24px,2.4vw,34px)}
+.fill.small{font-size:clamp(22px,2.2vw,30px)}
 .fill.o{background:var(--orange);color:#fff;transform:rotate(-2deg)}
 .fill.y{background:#ffd200;color:#000;transform:rotate(2deg)}
 .fill.b{background:#93b2d6;color:#000;transform:rotate(-1.5deg)}
@@ -504,7 +505,7 @@ const ITEMS=[
 ];
 const catLabel={layanan:"Layanan",area:"Area",aturan:"Aturan"};
 const grid=document.getElementById("grid");
-const FILLS={4:{cls:"o",word:"Toilet →"},9:{cls:"y",word:"Shower dulu"},13:{cls:"k",word:"Dilarang bawa makanan",small:true}};
+const FILLS={1:{cls:"y",word:"Ngopi dulu"},4:{cls:"o",word:"Toilet →"},6:{cls:"k",word:"Rumah Baru",tall:true},9:{cls:"y",word:"Shower dulu"},11:{cls:"g",word:"Santai dulu"},13:{cls:"k",word:"Dilarang bawa makanan",small:true}};
 ITEMS.forEach((it,idx)=>{
   const b=document.createElement("button");
   b.className="card"; b.dataset.cat=it.cat; b.type="button";
@@ -517,7 +518,7 @@ ITEMS.forEach((it,idx)=>{
   b.addEventListener("click",()=>openDlg(it));
   grid.appendChild(b);
   const fl=FILLS[idx];
-  if(fl){const d=document.createElement("div");d.className="fill "+fl.cls+(fl.small?" small":"");d.setAttribute("aria-hidden","true");d.innerHTML=`<span>${fl.word}</span><span class="doodle">✦</span>`;grid.appendChild(d);}
+  if(fl){const d=document.createElement("div");d.className="fill "+fl.cls+(fl.small?" small":"")+(fl.tall?" tall":"");d.setAttribute("aria-hidden","true");d.innerHTML=`<span>${fl.word}</span><span class="doodle">✦</span>`;grid.appendChild(d);}
 });
 const dlg=document.getElementById("dlg");
 function openDlg(it){
