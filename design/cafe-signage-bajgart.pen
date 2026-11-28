@@ -210,7 +210,7 @@
           "fill": "#000000",
           "textGrowth": "fixed-width",
           "width": 560,
-          "content": "14 desain poster dan penanda akrilik, disiapkan vendor untuk Rumah Baru sebagai client. Ukuran mengikuti file desain, harga mengikuti estimasi pasar.",
+          "content": "14 desain poster dan penanda akrilik, disiapkan vendor untuk Rumah Baru sebagai client. Ukuran mengikuti file desain, harga mengikuti daftar harga di bagian RAB.",
           "fontFamily": "Inter",
           "fontSize": 16
         },
@@ -833,7 +833,7 @@
           "fill": "#878787",
           "textGrowth": "fixed-width",
           "width": 900,
-          "content": "Vendor: duta (akrilik) dan teman (kayu dan kanvas). Client: Rumah Baru.",
+          "content": "Vendor: kami. Client: Rumah Baru.",
           "fontFamily": "Inter",
           "fontSize": 14
         }
