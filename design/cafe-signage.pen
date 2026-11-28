@@ -1,0 +1,212 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "L8zkj6",
+      "x": 0,
+      "y": 0,
+      "name": "Page",
+      "width": 1440,
+      "height": 2100,
+      "fill": "#faf8f2",
+      "children": [
+        {
+          "type": "frame",
+          "id": "SzqY7",
+          "name": "Header",
+          "width": 1440,
+          "height": 72,
+          "fill": "#ffffff",
+          "children": [
+            {
+              "type": "text",
+              "id": "N48n3",
+              "name": "Wordmark",
+              "fill": "#171716",
+              "content": "SignageAkrilik",
+              "fontFamily": "Inter",
+              "fontSize": 24,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "CZ9lT",
+              "name": "Nav",
+              "fill": "#5b574f",
+              "content": "Mockup   Koleksi   Bahan   Vendor",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "davQ3",
+          "name": "Hero",
+          "width": 1440,
+          "height": 560,
+          "fill": "#171716",
+          "children": [
+            {
+              "type": "text",
+              "id": "k2rRE",
+              "name": "HeroTitle",
+              "fill": "#faf8f2",
+              "content": "Penanda Akrilik untuk Cafe",
+              "fontFamily": "Inter",
+              "fontSize": 56,
+              "fontWeight": "800"
+            },
+            {
+              "type": "text",
+              "id": "I7eSW",
+              "name": "HeroSub",
+              "fill": "#e8e2d8",
+              "content": "14 desain poster dan penanda akrilik, disiapkan vendor untuk cafe sebagai client.",
+              "fontFamily": "Inter",
+              "fontSize": 20
+            },
+            {
+              "type": "frame",
+              "id": "f8iTN",
+              "name": "MockupPickUp",
+              "width": 300,
+              "height": 440,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/mockup-pick-up-here.jpg",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "j44gho",
+              "name": "MockupCashier",
+              "width": 312,
+              "height": 320,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/mockup-cashier.jpg",
+                "mode": "cover"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "oGNRD",
+          "name": "MockupTitle",
+          "fill": "#171716",
+          "content": "Mockup akrilik",
+          "fontFamily": "Inter",
+          "fontSize": 36,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "s57Jr",
+          "name": "MockupSub",
+          "fill": "#5b574f",
+          "content": "Digenerate dari desain asli, supaya client bisa membayangkan panelnya terpasang.",
+          "fontFamily": "Inter",
+          "fontSize": 18
+        },
+        {
+          "type": "frame",
+          "id": "hmGKF",
+          "name": "MockupToilet",
+          "width": 420,
+          "height": 490,
+          "fill": {
+            "type": "image",
+            "enabled": true,
+            "url": "images/mockup-toilet.jpg",
+            "mode": "cover"
+          }
+        },
+        {
+          "type": "frame",
+          "id": "SgIGT",
+          "name": "MockupWifi",
+          "width": 420,
+          "height": 490,
+          "fill": {
+            "type": "image",
+            "enabled": true,
+            "url": "images/mockup-free-wifi.jpg",
+            "mode": "cover"
+          }
+        },
+        {
+          "type": "frame",
+          "id": "Nzgd4",
+          "name": "MockupCashier2",
+          "width": 416,
+          "height": 490,
+          "fill": {
+            "type": "image",
+            "enabled": true,
+            "url": "images/mockup-cashier.jpg",
+            "mode": "cover"
+          }
+        },
+        {
+          "type": "text",
+          "id": "Mukkw",
+          "name": "ColorTitle",
+          "fill": "#171716",
+          "content": "Warna panel",
+          "fontFamily": "Inter",
+          "fontSize": 36,
+          "fontWeight": "700"
+        },
+        {
+          "type": "frame",
+          "id": "AGwyy",
+          "name": "SwOrange",
+          "width": 180,
+          "height": 120,
+          "fill": "#ff6a29"
+        },
+        {
+          "type": "frame",
+          "id": "ftQrd",
+          "name": "SwYellow",
+          "width": 180,
+          "height": 120,
+          "fill": "#ffd200"
+        },
+        {
+          "type": "frame",
+          "id": "spFij",
+          "name": "SwGreen",
+          "width": 180,
+          "height": 120,
+          "fill": "#9dd697"
+        },
+        {
+          "type": "frame",
+          "id": "N1h9Xv",
+          "name": "SwBlue",
+          "width": 180,
+          "height": 120,
+          "fill": "#93b2d6"
+        },
+        {
+          "type": "text",
+          "id": "QVWND",
+          "name": "Footer",
+          "fill": "#5b574f",
+          "content": "Vendor: duta (akrilik) dan teman (kayu dan kanvas). Client: cafe.",
+          "fontFamily": "Inter",
+          "fontSize": 16
+        }
+      ]
+    }
+  ],
+  "fileToken": "b1720820-cae2-424e-86c0-04751ea06235"
+}
