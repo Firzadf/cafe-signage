@@ -551,12 +551,13 @@ akrilik:"<b>Acrylic:</b> clear panel dengan standoff bolts di sudut. Clean, mode
 };
 
 const fmt=n=>"Rp "+(n||0).toLocaleString("id-ID");
+const unitPrice=size=>{const m=String(size||"").match(/(\d+)\s*[\u00d7x]\s*(\d+)/);if(!m)return 50000;return Math.max(50000,Math.round(+m[1]*+m[2]*150));};
 let rabSaved={}; try{rabSaved=JSON.parse(localStorage.getItem("rab-cafe-signage")||"{}")}catch(e){}
 function rabCalc(){
   let total=0;
   document.querySelectorAll("#rab-body tr, #rab-extra tr").forEach(tr=>{
     const q=+String(tr.querySelector(".qty").value).replace(/\D/g,"")||0;
-    const pr=+String(tr.querySelector(".price").value).replace(/\D/g,"")||0;
+    const pr=tr.dataset.price?+tr.dataset.price:(+String(tr.querySelector(".price").value).replace(/\D/g,"")||0);
     const sub=q*pr; total+=sub;
     tr.querySelector(".sub").textContent=fmt(sub);
   });
@@ -570,7 +571,7 @@ function rabCalc(){
   });
   document.getElementById("rab-kayu-total").textContent=fmt(kayuTotal);
   const data={};
-  document.querySelectorAll("#rab-body tr").forEach(tr=>{data[tr.dataset.id]={q:tr.querySelector(".qty").value,p:tr.querySelector(".price").value};});
+  document.querySelectorAll("#rab-body tr").forEach(tr=>{data[tr.dataset.id]={q:tr.querySelector(".qty").value};});
   data.extra=[...document.querySelectorAll("#rab-extra tr")].map(tr=>({label:tr.querySelector(".lbl").value,q:tr.querySelector(".qty").value,p:tr.querySelector(".price").value}));
   data.kayu=[...document.querySelectorAll("#rab-kayu-body tr")].map(tr=>({q:tr.querySelector(".qty").value,p:tr.querySelector(".price").value}));
   try{localStorage.setItem("rab-cafe-signage",JSON.stringify(data))}catch(e){}
@@ -581,13 +582,15 @@ function fmtPriceInput(el){
 }
 function rabRow(id,name,size,qty,price,editable,rec){
   const tr=document.createElement("tr"); tr.dataset.id=id;
-  tr.innerHTML=`<td>${editable?'<input class="lbl" value="'+name+'">':name}${rec?'<br><small style="color:#000">Recommended: '+rec+'</small>':''}</td><td>${size}</td><td>Akrilik</td><td><input class="qty" type="number" min="0" value="${qty}"></td><td><input class="price" type="text" inputmode="numeric" placeholder="0" value="${price?Number(price).toLocaleString("id-ID"):""}"></td><td class="num sub">Rp 0</td>`;
-  fmtPriceInput(tr.querySelector(".price"));
+  if(!editable){tr.dataset.price=unitPrice(size);}
+  const priceCell=editable?`<td><input class="price" type="text" inputmode="numeric" placeholder="0" value="${price?Number(String(price).replace(/\D/g,"")).toLocaleString("id-ID"):""}"></td>`:`<td class="num">${fmt(unitPrice(size))}</td>`;
+  tr.innerHTML=`<td>${editable?'<input class="lbl" value="'+name+'">':name}${rec?'<br><small style="color:#000">Recommended: '+rec+'</small>':''}</td><td>${size}</td><td>Akrilik</td><td><input class="qty" type="number" min="0" value="${qty}"></td>${priceCell}<td class="num sub">Rp 0</td>`;
+  if(editable)fmtPriceInput(tr.querySelector(".price"));
   tr.addEventListener("input",rabCalc);
   return tr;
 }
 const rabBody=document.getElementById("rab-body");
-ITEMS.forEach(it=>{const sv=rabSaved[it.id]||{}; rabBody.appendChild(rabRow(it.id,it.name,it.size,sv.q||1,sv.p||it.est||"",false,it.rec));});
+ITEMS.forEach(it=>{const sv=rabSaved[it.id]||{}; rabBody.appendChild(rabRow(it.id,it.name,it.size,sv.q||1,"",false,it.rec));});
 (rabSaved.extra||[]).forEach(ex=>{document.getElementById("rab-extra").appendChild(rabRow("x"+Math.random().toString(36).slice(2),ex.label||"Other costs","",ex.q||1,ex.p||"",true));});
 document.querySelectorAll("#rab-kayu-body tr").forEach((tr,i)=>{
   const sv=(rabSaved.kayu||[])[i]||{};
