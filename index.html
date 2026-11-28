@@ -259,7 +259,7 @@ dialog::backdrop{background:rgba(0,0,0,.5);overflow:hidden;overscroll-behavior:c
 <section class="manifesto wrap reveal">
 <p class="big-serif">Empat belas penanda, <em>satu bahasa visual.</em></p>
 <p>One set, one cafe. Ukuran, warna, dan material yang konsisten di setiap sudut ruangan, so guests never have to think twice.</p>
-<p class="proof">14 DESIGNS &nbsp;·&nbsp; 3 ARTWORKS &nbsp;·&nbsp; TRANSPARENT PRICING<br>8 SIZES, VENDOR-RECOMMENDED</p>
+<p class="proof">14 DESIGNS &nbsp;·&nbsp; 3 ARTWORKS &nbsp;·&nbsp; TRANSPARENT PRICING<br>8 SIZES, OUR RECOMMENDATION</p>
 </section>
 
 <section id="mockup" class="wrap reveal">
@@ -499,7 +499,7 @@ ITEMS.forEach(it=>{
   const portrait=it.format==="Potret";
   b.innerHTML=`<span class="stage${portrait?"":" wide"}">${it.mockup?`<img class="mockup-photo" src="${it.mockup}" alt="Mockup akrilik ${it.name} di dinding cafe">`:""}<span class="frame" style="display:block;aspect-ratio:${ratio};${portrait?"max-width:270px;":""}"><img class="poster" src="img/${it.id}.jpg" alt="Poster ${it.name}"></span></span>
   <span class="body"><h3>${it.name}</h3>
-  <span class="meta"><span class="tag">Ukuran ${it.size}</span><span class="tag">${it.format}</span><span class="tag">${catLabel[it.cat]}</span><span class="tag"><span class="dot" style="background:${it.color}"></span>${it.color}</span></span>${it.rec?`<p class="rec">Vendor recommends: ${it.rec} (original ${it.size}, too small)</p>`:""}
+  <span class="meta"><span class="tag">Ukuran ${it.size}</span><span class="tag">${it.format}</span><span class="tag">${catLabel[it.cat]}</span><span class="tag"><span class="dot" style="background:${it.color}"></span>${it.color}</span></span>${it.rec?`<p class="rec">Our recommendation: ${it.rec} (original ${it.size}, too small)</p>`:""}
   <p class="note">${it.note}</p></span>`;
   b.addEventListener("click",()=>openDlg(it));
   grid.appendChild(b);
@@ -510,7 +510,7 @@ function openDlg(it){
   const img=document.getElementById("dlg-img"); img.src=`img/${it.id}.jpg`; img.alt=`Poster ${it.name}`;
   const fr=img.closest(".frame"); fr.style.aspectRatio=it.size.replace(" × "," / "); fr.classList.toggle("portrait", it.format==="Potret");
   document.getElementById("dlg-meta").innerHTML=`<span class="tag">Ukuran ${it.size}</span><span class="tag">${it.format}</span><span class="tag">${catLabel[it.cat]}</span><span class="tag"><span class="dot" style="background:${it.color}"></span>${it.color}</span>`;
-  document.getElementById("dlg-note").textContent=it.note+(it.rec?` Vendor recommends ${it.rec}, karena ukuran asli ${it.size} terlalu kecil saat dipasang.`:" Original size works as is.");
+  document.getElementById("dlg-note").textContent=it.note+(it.rec?` Our recommendation is ${it.rec}, karena ukuran asli ${it.size} terlalu kecil saat dipasang.`:" Original size works as is.");
   document.getElementById("dlg-drive").href=it.drive;
   const mw=document.getElementById("dlg-mockup-wrap");
   if(it.mockup){mw.style.display="block";document.getElementById("dlg-mockup").src=it.mockup;}else{mw.style.display="none";}
