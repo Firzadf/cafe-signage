@@ -26,7 +26,7 @@ h1,h2,h3{margin:0}
 h2{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,4.5vw,48px);letter-spacing:-.02em;line-height:1.05}
 h2 .art{font-family:var(--font-art);font-weight:800}
 .intro{font-size:16px;line-height:1.6;max-width:720px;margin-top:16px}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
 .reveal.in{opacity:1;transform:none}
 #progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--ink);z-index:50}
 /* header split */
@@ -45,9 +45,9 @@ h2 .art{font-family:var(--font-art);font-weight:800}
 /* hero */
 .hero{padding:72px 0 40px}
 .hero h1{font-size:clamp(46px,8vw,96px);line-height:.98;letter-spacing:-.03em;overflow-wrap:break-word}
-.hero h1 .line{display:block;animation:rise .8s cubic-bezier(.22,1,.36,1) both}
-.hero h1 .l2{animation-delay:.12s}
-.hero h1 .l3{animation-delay:.24s}
+.hero h1 .line{display:block;animation:rise .5s cubic-bezier(.22,1,.36,1) both}
+.hero h1 .l2{animation-delay:.08s}
+.hero h1 .l3{animation-delay:.16s}
 .hero h1 .l1{font-family:var(--font-head);font-weight:900;text-transform:uppercase}
 .hero h1 .l2{font-family:var(--font-serif);font-weight:300;font-style:italic;text-transform:none;letter-spacing:-.02em}
 .hero h1 .l3{font-family:var(--font-art);font-weight:800;letter-spacing:-.01em}
@@ -251,7 +251,7 @@ dialog::backdrop{background:rgba(0,0,0,.5);overflow:hidden;overscroll-behavior:c
 <section class="manifesto wrap reveal">
 <p class="big-serif">Empat belas penanda, <em>satu bahasa visual.</em></p>
 <p>Satu set penanda untuk satu cafe. Ukuran, warna, dan bahan yang sama di semua sudut ruangan, supaya pengunjung tidak perlu berpikir dua kali.</p>
-<p class="proof">14 DESAIN &nbsp;·&nbsp; 3 LUKISAN &nbsp;·&nbsp; 8 UKURAN DIREKOMENDASIKAN &nbsp;·&nbsp; RAB TRANSPARAN</p>
+<p class="proof">14 DESAIN &nbsp;·&nbsp; 3 LUKISAN &nbsp;·&nbsp; RAB TRANSPARAN<br>8 UKURAN DIREKOMENDASIKAN VENDOR</p>
 </section>
 
 <section id="mockup" class="wrap reveal">
@@ -300,7 +300,7 @@ dialog::backdrop{background:rgba(0,0,0,.5);overflow:hidden;overscroll-behavior:c
 <figure><img src="img/kanvas-lukisan-2.jpg" alt="Lukisan Lad n Lass 2 dicetak di kain kanvas, anyaman kain kelihatan"><figcaption>Lad n Lass 2 di kain kanvas</figcaption></figure>
 <figure><img src="img/kanvas-lukisan-3.jpg" alt="Lukisan Lad n Lass 3 dicetak di kain kanvas, anyaman kain kelihatan"><figcaption>Lad n Lass 3 di kain kanvas</figcaption></figure>
 </div>
-<p class="material-note">File asli lukisannya ada di <a href="https://drive.google.com/drive/folders/1j4ouph93VVseVintyU9_q770q39aasWZ" target="_blank" rel="noopener">folder Drive Lad n Lass</a> (3 file, format TIFF). Ukuran fisik lukisan belum ditulis di Drive, jadi belum ada harga dan RAB untuk lukisan ini. Bingkai di mockup hanya ilustrasi penempatan, bukan bagian dari produk. Harga pokok poster kayu dan kanvasnya ada di bagian RAB.</p>
+<p class="material-note">File asli lukisannya ada di <a href="https://drive.google.com/drive/folders/1j4ouph93VVseVintyU9_q770q39aasWZ" target="_blank" rel="noopener">folder Drive Lad n Lass</a> (3 file, format TIFF). Ukuran fisik lukisan belum ditulis di Drive, jadi belum ada harga dan RAB untuk lukisan ini. Bingkai di mockup hanya ilustrasi penempatan, bukan bagian dari produk. Harganya ada di bagian RAB.</p>
 </section>
 
 <section id="koleksi" class="wrap">
@@ -350,7 +350,7 @@ dialog::backdrop{background:rgba(0,0,0,.5);overflow:hidden;overscroll-behavior:c
 
 <section id="rab" class="wrap reveal">
 <h2>RAB (Rencana Anggaran Biaya)</h2>
-<p class="intro">Rincian biaya 14 panel akrilik di atas, supaya Rumah Baru langsung tahu harga per panelnya. Harga di bawah adalah estimasi pasar Indonesia dari riset November 2026: akrilik 3 mm + print UV Rp150 per cm persegi, minimum Rp50.000 per panel, belum termasuk baut spacer dan pemasangan. Vendor bisa mengubah angka mana pun langsung di tabel, subtotal dan total dihitung otomatis dan tersimpan di browser ini. Delapan panel yang ukurannya terlalu kecil sudah diberi rekomendasi ukuran yang lebih besar, ditandai di kartu, di dialog, dan di tabel ini.</p>
+<p class="intro">Rincian biaya 14 panel akrilik di atas. Harga per panel dihitung dari ukuran panel, minimum Rp50.000 per panel, belum termasuk baut spacer dan pemasangan. Delapan panel yang ukurannya terlalu kecil sudah diberi rekomendasi ukuran yang lebih besar, ditandai di kartu, di dialog, dan di tabel ini.</p>
 <div class="rab-wrap" tabindex="0" role="region" aria-labelledby="rab-caption">
 <table>
 <caption id="rab-caption">Akrilik, 14 panel</caption>
@@ -360,18 +360,18 @@ dialog::backdrop{background:rgba(0,0,0,.5);overflow:hidden;overscroll-behavior:c
 <tfoot><tr><td colspan="5">Total akrilik</td><td class="num total" id="rab-total">Rp 0</td></tr></tfoot>
 </table>
 </div>
-<p class="material-note" style="text-align:center;margin-left:auto;margin-right:auto">Biaya pemasangan dan ongkir belum termasuk, kecuali vendor mengisinya di baris biaya lain di bawah tabel. Kalau Rumah Baru menyetujui ukuran rekomendasi (diperbesar 2 kali lipat), totalnya menjadi Rp712.000 dengan hitungan yang sama. Satuan ukuran mengikuti angka di file desain, konfirmasi unit dan skala cetak sebelum produksi. Dasar harga: <a href="https://www.tokopedia.com/enzoa-1/custom-signage-akrilik-acrylic-kustom-papan-sign-logo-akrilik-tanpa-lubang-bening-2mm-4a0a6" target="_blank" rel="noopener">custom signage akrilik per cm persegi di Tokopedia</a> dan <a href="https://www.artha-konstruksi.com/jasa-pembuatan-papan-nama-perusahaan-neon-box/" target="_blank" rel="noopener">harga papan nama akrilik per m persegi</a>.</p>
+<p class="material-note" style="text-align:center;margin-left:auto;margin-right:auto">Biaya pemasangan dan ongkir belum termasuk, kecuali vendor mengisinya di baris biaya lain di bawah tabel. Kalau Rumah Baru menyetujui ukuran rekomendasi (diperbesar 2 kali lipat), totalnya menjadi Rp712.000 dengan hitungan yang sama. Satuan ukuran mengikuti angka di file desain, konfirmasi unit dan skala cetak sebelum produksi.</p>
 <div class="rab-actions">
 <button class="mbtn" id="rab-add" type="button">+ Tambah biaya lain</button>
 <button class="mbtn" id="rab-reset" type="button">Reset RAB</button>
 </div>
 
 <h3 class="rab-sub">Kayu dan kanvas</h3>
-<p class="rab-sub-note">Harga pokok produksi (HPP) poster dari teman duta, per 1 pcs. Rincian komponennya bisa dibuka di tiap baris.</p>
+<p class="rab-sub-note">Harga poster kayu dan kanvas dari teman duta, per 1 pcs. Rincian komponennya bisa dibuka di tiap baris.</p>
 <div class="rab-wrap" tabindex="0" role="region" aria-labelledby="rab-kayu-caption">
 <table>
 <caption id="rab-kayu-caption">Kayu dan kanvas, per 1 pcs</caption>
-<thead><tr><th>Produk</th><th>Ukuran</th><th>Komponen</th><th>Qty</th><th>HPP per pcs (Rp)</th><th>Subtotal (Rp)</th></tr></thead>
+<thead><tr><th>Produk</th><th>Ukuran</th><th>Komponen</th><th>Qty</th><th>Harga per pcs (Rp)</th><th>Subtotal (Rp)</th></tr></thead>
 <tbody id="rab-kayu-body">
 <tr data-kayu="0">
 <td>Poster Kayu MDF</td>
@@ -401,7 +401,6 @@ dialog::backdrop{background:rgba(0,0,0,.5);overflow:hidden;overscroll-behavior:c
 <tfoot><tr><td colspan="5">Total kayu dan kanvas (1 pcs tiap jenis)</td><td class="num total" id="rab-kayu-total">Rp 0</td></tr></tfoot>
 </table>
 </div>
-<p class="material-note" style="text-align:center;margin-left:auto;margin-right:auto">HPP dari file teman duta. Biaya canvas Rp330.000 dihitung untuk 1 pcs. Untuk Canvas Spanram, biaya frame belum dirinci terpisah, pastikan apakah sudah termasuk di biaya Print UV.</p>
 </section>
 
 <section id="tidak-masuk" class="wrap">
@@ -435,7 +434,7 @@ dialog::backdrop{background:rgba(0,0,0,.5);overflow:hidden;overscroll-behavior:c
 </details>
 <details>
 <summary>Apa yang belum termasuk di RAB? <span class="plus">+</span></summary>
-<p>Biaya pemasangan dan ongkir belum termasuk, kecuali vendor mengisinya di baris biaya lain. Baut spacer akrilik juga belum termasuk. Untuk poster Canvas Spanram, biaya frame belum dirinci terpisah di file HPP teman duta.</p>
+<p>Biaya pemasangan dan ongkir belum termasuk, kecuali vendor mengisinya di baris biaya lain. Baut spacer akrilik juga belum termasuk. Rincian komponen tiap produk kayu dan kanvas ada di tabel RAB.</p>
 </details>
 <details>
 <summary>Isi folder Drive-nya apa saja? <span class="plus">+</span></summary>
@@ -448,7 +447,7 @@ dialog::backdrop{background:rgba(0,0,0,.5);overflow:hidden;overscroll-behavior:c
 
 <footer><div class="wrap">
 <div class="big">Signage Akrilik</div>
-<p>Presentasi ini disiapkan oleh vendor untuk Rumah Baru sebagai client, dari file di <a href="https://drive.google.com/drive/folders/12iBwjGcUZuewMdp6wfKYFd-WfJ3KpI9x" target="_blank" rel="noopener">folder Drive yang dibagikan</a>. Desain dan gambar adalah milik pembuatnya. Harga per panel ada di bagian RAB, akrilik berdasarkan estimasi pasar November 2026, kayu dan kanvas berdasarkan HPP dari teman duta. Tidak ada klaim lain yang ditambahkan di halaman ini.</p>
+<p>Presentasi ini disiapkan oleh vendor untuk Rumah Baru sebagai client, dari file di <a href="https://drive.google.com/drive/folders/12iBwjGcUZuewMdp6wfKYFd-WfJ3KpI9x" target="_blank" rel="noopener">folder Drive yang dibagikan</a>. Desain dan gambar adalah milik pembuatnya. Harga per panel ada di bagian RAB. Tidak ada klaim lain yang ditambahkan di halaman ini.</p>
 <p class="names">14 desain: Cashier, Pick Up Here, Free Wifi, Photobooth, Merchandise Corner, Toilet, Prayer Room, Shower Room, Locker Area, Smoking Area, Indoor Smoking Area, Reserved, Staff Only, No Outside Food and Beverage Allowed. Ditambah 3 lukisan Lad n Lass di atas kayu dan kanvas, dikerjakan teman duta.</p>
 </div></footer>
 
@@ -533,16 +532,16 @@ let rabSaved={}; try{rabSaved=JSON.parse(localStorage.getItem("rab-cafe-signage"
 function rabCalc(){
   let total=0;
   document.querySelectorAll("#rab-body tr, #rab-extra tr").forEach(tr=>{
-    const q=+tr.querySelector(".qty").value||0;
-    const pr=+tr.querySelector(".price").value||0;
+    const q=+String(tr.querySelector(".qty").value).replace(/\D/g,"")||0;
+    const pr=+String(tr.querySelector(".price").value).replace(/\D/g,"")||0;
     const sub=q*pr; total+=sub;
     tr.querySelector(".sub").textContent=fmt(sub);
   });
   document.getElementById("rab-total").textContent=fmt(total);
   let kayuTotal=0;
   document.querySelectorAll("#rab-kayu-body tr").forEach(tr=>{
-    const q=+tr.querySelector(".qty").value||0;
-    const pr=+tr.querySelector(".price").value||0;
+    const q=+String(tr.querySelector(".qty").value).replace(/\D/g,"")||0;
+    const pr=+String(tr.querySelector(".price").value).replace(/\D/g,"")||0;
     const sub=q*pr; kayuTotal+=sub;
     tr.querySelector(".sub").textContent=fmt(sub);
   });
@@ -553,9 +552,14 @@ function rabCalc(){
   data.kayu=[...document.querySelectorAll("#rab-kayu-body tr")].map(tr=>({q:tr.querySelector(".qty").value,p:tr.querySelector(".price").value}));
   try{localStorage.setItem("rab-cafe-signage",JSON.stringify(data))}catch(e){}
 }
+function fmtPriceInput(el){
+  el.addEventListener("focus",()=>{el.value=el.value.replace(/\D/g,"");});
+  el.addEventListener("blur",()=>{const v=+el.value.replace(/\D/g,"")||0;el.value=v?v.toLocaleString("id-ID"):"";rabCalc();});
+}
 function rabRow(id,name,size,qty,price,editable,rec){
   const tr=document.createElement("tr"); tr.dataset.id=id;
-  tr.innerHTML=`<td>${editable?'<input class="lbl" value="'+name+'">':name}${rec?'<br><small style="color:#000">Rekomendasi: '+rec+'</small>':''}</td><td>${size}</td><td>Akrilik</td><td><input class="qty" type="number" min="0" value="${qty}"></td><td><input class="price" type="number" min="0" placeholder="0" value="${price}"></td><td class="num sub">Rp 0</td>`;
+  tr.innerHTML=`<td>${editable?'<input class="lbl" value="'+name+'">':name}${rec?'<br><small style="color:#000">Rekomendasi: '+rec+'</small>':''}</td><td>${size}</td><td>Akrilik</td><td><input class="qty" type="number" min="0" value="${qty}"></td><td><input class="price" type="text" inputmode="numeric" placeholder="0" value="${price?Number(price).toLocaleString("id-ID"):""}"></td><td class="num sub">Rp 0</td>`;
+  fmtPriceInput(tr.querySelector(".price"));
   tr.addEventListener("input",rabCalc);
   return tr;
 }
@@ -566,6 +570,10 @@ document.querySelectorAll("#rab-kayu-body tr").forEach((tr,i)=>{
   const sv=(rabSaved.kayu||[])[i]||{};
   if(sv.q!==undefined)tr.querySelector(".qty").value=sv.q;
   if(sv.p!==undefined)tr.querySelector(".price").value=sv.p;
+  const pe=tr.querySelector(".price");
+  pe.type="text"; pe.inputMode="numeric";
+  pe.value=pe.value?Number(String(pe.value).replace(/\D/g,"")).toLocaleString("id-ID"):"";
+  fmtPriceInput(pe);
   tr.addEventListener("input",rabCalc);
 });
 document.getElementById("rab-add").addEventListener("click",()=>{document.getElementById("rab-extra").appendChild(rabRow("x"+Math.random().toString(36).slice(2),"Biaya lain","",1,"",true));rabCalc();});
@@ -589,7 +597,7 @@ if(!reduceMotion){
 }
 window.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);document.getElementById("progress").style.width=(p*100)+"%";},{passive:true});
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.12});
-document.querySelectorAll(".reveal, section h2, section .intro, .bahan article, .excluded, .card").forEach((el,i)=>{el.classList.add("reveal");el.style.transitionDelay=(i%3*70)+"ms";io.observe(el);});
+document.querySelectorAll(".reveal, section h2, section .intro, .bahan article, .excluded, .card").forEach((el,i)=>{el.classList.add("reveal");el.style.transitionDelay=(i%3*40)+"ms";io.observe(el);});
 document.querySelectorAll(".mbtn").forEach(btn=>{
   btn.addEventListener("click",()=>{
     document.querySelectorAll(".mbtn").forEach(x=>x.setAttribute("aria-pressed","false"));
