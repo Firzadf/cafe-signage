@@ -77,10 +77,10 @@ header.top{position:sticky;top:0;z-index:20;background:var(--ground);border-bott
 @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sweep{from{background-position:-200% 0}to{background-position:200% 0}}
 @keyframes dlgIn{from{opacity:0;transform:perspective(1000px) rotateX(-14deg) translateY(24px) scale(.96)}to{opacity:1;transform:perspective(1000px) rotateX(0deg) translateY(0) scale(1)}}
-@keyframes float3d{0%,100%{transform:perspective(900px) rotateX(3deg) rotateY(-5deg) translateY(0)}50%{transform:perspective(900px) rotateX(1deg) rotateY(-2deg) translateY(-8px)}}
+@keyframes float3d{0%,100%{transform:perspective(900px) rotateX(3deg) rotateY(-5deg) translateY(0) scale(1)}50%{transform:perspective(900px) rotateX(1deg) rotateY(-2deg) translateY(-14px) scale(1.015)}}
 .hero-strip figure{animation:rise .7s ease both}
 .hero-strip figure:nth-child(2){animation-delay:.08s}.hero-strip figure:nth-child(3){animation-delay:.16s}.hero-strip figure:nth-child(4){animation-delay:.24s}
-.hero-strip img{animation:float3d 6s ease-in-out infinite}
+.hero-strip img{animation:float3d 5s ease-in-out infinite}
 .hero-strip figure:nth-child(2) img{animation-delay:1s}.hero-strip figure:nth-child(3) img{animation-delay:2s}.hero-strip figure:nth-child(4) img{animation-delay:3s}
 .grid{perspective:1400px}
 .card{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .18s ease-out,box-shadow .3s ease}
@@ -204,7 +204,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <div class="marquee" aria-hidden="true"><div class="marquee-inner"><span>Signage Akrilik</span><span>✦</span><span>Rumah Baru</span><span>✦</span><span>14 Desain</span><span>✦</span><span>Mockup 3D</span><span>✦</span><span>RAB Transparan</span><span>✦</span><span>Lukisan Kayu dan Kanvas</span><span>✦</span><span>Signage Akrilik</span><span>✦</span><span>Rumah Baru</span><span>✦</span><span>14 Desain</span><span>✦</span><span>Mockup 3D</span><span>✦</span><span>RAB Transparan</span><span>✦</span><span>Lukisan Kayu dan Kanvas</span><span>✦</span></div></div>
 <section id="mockup" class="wrap reveal">
 <h2>Mockup akrilik</h2>
-<p class="intro">Dua belas mockup di bawah ini digenerate dari desain aslinya, supaya Rumah Baru bisa membayangkan panelnya terpasang di dinding cafenya. Desain dan teksnya tetap sama seperti file di Drive.</p>
+<p class="intro">Empat belas mockup di bawah ini digenerate dari desain aslinya, supaya Rumah Baru bisa membayangkan panelnya terpasang di dinding cafenya. Desain dan teksnya tetap sama seperti file di Drive.</p>
 <div class="showcase">
 <figure><img src="img/mockup-pick-up-here.jpg" alt="Mockup akrilik Pick Up Here terpasang di dinding cafe gelap"></figure>
 <div class="thumbs">
@@ -218,6 +218,9 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <figure><img src="img/mockup-locker-area.jpg" alt="Mockup akrilik Locker Area terpasang di dinding kayu gelap"></figure>
 <figure><img src="img/mockup-smoking-area.jpg" alt="Mockup akrilik Smoking Area terpasang di dinding gelap"></figure>
 <figure><img src="img/mockup-smoking-indoor.jpg" alt="Mockup akrilik Indoor Smoking Area terpasang di dinding kayu gelap"></figure>
+<figure><img src="img/mockup-reserved.jpg" alt="Mockup akrilik Reserved terpasang di dinding kayu gelap"></figure>
+<figure><img src="img/mockup-staff-only.jpg" alt="Mockup akrilik Staff Only terpasang di dinding kayu gelap"></figure>
+<figure><img src="img/mockup-no-outside-food.jpg" alt="Mockup akrilik No Outside Food and Beverage Allowed terpasang di dinding kayu gelap"></figure>
 </div>
 </div>
 <p class="material-note">Catatan: gambar mockup di atas adalah ilustrasi hasil generate dari desain asli. Ukuran dan warna panel tetap mengikuti file desainnya.</p>
@@ -355,8 +358,8 @@ const ITEMS=[
 {id:"smoking-area",est:50000,mockup:"img/mockup-smoking-area.jpg",name:"Smoking Area",size:"10 × 12",format:"Potret",cat:"area",color:"#9dd697",note:"Hijau muda dengan karakter merokok.",drive:"https://drive.google.com/drive/folders/1-0n1akZijzySRiiqVEleFQkVfSW_A0fc"},
 {id:"smoking-indoor",est:50000,mockup:"img/mockup-smoking-indoor.jpg",name:"Indoor Smoking Area",size:"10 × 12",format:"Potret",cat:"area",color:"#ff6a29",note:"Oranye. Subteks di desain aslinya: Vape and Iqos Only.",drive:"https://drive.google.com/drive/folders/14iSVBuA4Ot9Ybk-vNvHD4x-pyCAd3dkg"},
 {id:"reserved",est:50000,mockup:"img/mockup-reserved.jpg",rec:"36 × 10",name:"Reserved",size:"18 × 5",format:"Lebar",cat:"aturan",color:"#93b2d6",note:"Biru muda dengan ikon kartu meja tersenyum.",drive:"https://drive.google.com/drive/folders/1FEqx3ZxP9PKEFx5XZ5H4aEfjZ4ApGUvl"},
-{id:"staff-only",est:50000,rec:"30 × 10",name:"Staff Only",size:"15 × 5",format:"Lebar",cat:"aturan",color:"#ff6a29",note:"Oranye dengan ilustrasi staf.",drive:"https://drive.google.com/drive/folders/1gXiQC6UlPJpn6OnjMJA3FGpW7r3AQMRK"},
-{id:"no-outside-food",est:50000,name:"No Outside Food & Beverage Allowed",size:"20 × 13",format:"Lanskap",cat:"aturan",color:"#93b2d6",note:"Ukuran terbesar di koleksi ini. Biru muda dengan ikon makanan dan minuman dicoret.",drive:"https://drive.google.com/drive/folders/1mNeTyNnEChg-D4IknKNLucrEZbhwObkX"}
+{id:"staff-only",est:50000,mockup:"img/mockup-staff-only.jpg",rec:"30 × 10",name:"Staff Only",size:"15 × 5",format:"Lebar",cat:"aturan",color:"#ff6a29",note:"Oranye dengan ilustrasi staf.",drive:"https://drive.google.com/drive/folders/1gXiQC6UlPJpn6OnjMJA3FGpW7r3AQMRK"},
+{id:"no-outside-food",est:50000,mockup:"img/mockup-no-outside-food.jpg",name:"No Outside Food & Beverage Allowed",size:"20 × 13",format:"Lanskap",cat:"aturan",color:"#93b2d6",note:"Ukuran terbesar di koleksi ini. Biru muda dengan ikon makanan dan minuman dicoret.",drive:"https://drive.google.com/drive/folders/1mNeTyNnEChg-D4IknKNLucrEZbhwObkX"}
 ];
 const catLabel={layanan:"Layanan",area:"Area",aturan:"Aturan"};
 const grid=document.getElementById("grid");
