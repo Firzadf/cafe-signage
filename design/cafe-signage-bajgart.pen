@@ -806,7 +806,7 @@
           "fill": "#000000",
           "textGrowth": "fixed-width",
           "width": 700,
-          "content": "14 panel, total estimasi Rp700.000. Harga per panel bisa diubah di tabel.",
+          "content": "14 panel, total Rp700.000. Harga mengikuti daftar harga di bagian RAB.",
           "fontFamily": "Inter",
           "fontSize": 16
         },
